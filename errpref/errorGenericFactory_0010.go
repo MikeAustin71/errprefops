@@ -78,8 +78,36 @@ func (e *ErrorFromFunctionCall) Unwrap() error {
 // 3. Factory Constructors and Builders
 // ============================================================================
 
-// NewErrorGenericConfig is designed to be called at the beginning of a function when
-// only three elements are known: sourceFile, parentType, and thisFunction.
+// NewErrorGenericConfig is designed to be called at the beginning of
+// a method/function in order to capture base identification elements
+// which will help identify the method/function in case of error.
+// Calling other functions on the ErrorGenericFactory will add
+// specific error information to this base data describing the
+// function/method occurred.
+//
+// # Input Parameters
+//
+// sourceFile string
+// Sets the name of the file in which the current method or function
+// is located.
+//
+// parentType string
+// Sets the parent type name. This identifies the type on which a
+// method is configured. In the case of a global function, format
+// this parameter as an empty string.
+//
+// thisFunction string
+// This parameter identifies the name of the global function, or
+// method, for which this instance of NewErrorGenericConfig is
+// created. This parameter is key to identifying the source of
+// any errors which might occur in this function/method.
+//
+// # Return Parameters
+//
+// *NewErrorGenericConfig
+// A pointer to a new instance of NewErrorGenericConfig containing
+// base which can be used to identify the source of any errors
+// occurring in the function/method specified in 'thisFunction'.
 func (egc *ErrorGenericFactory) NewErrorGenericConfig(
 	sourceFile string,
 	parentType string,
