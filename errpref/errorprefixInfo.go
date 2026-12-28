@@ -26,43 +26,39 @@ type ErrorPrefixInfo struct {
 // All of the data fields in current ErrorPrefixInfo instance
 // ('errorPrefixInfo') will be modified and overwritten.
 //
-//
 // ----------------------------------------------------------------
 //
-// Input Parameters
+// # Input Parameters
+//
+//	inComingErrPrefixInfo      *ErrorPrefixInfo
+//	   - A pointer to an instance of ErrorPrefixInfo. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this instance.
+//
+//	     All data values in this ErrorPrefixInfo instance will be
+//	     copied to current ErrorPrefixInfo instance
+//	     ('errorPrefixInfo').
+//
+//	     If this ErrorPrefixInfo instance proves to be invalid, an
+//	     error will be returned.
 //
 //
-//  inComingErrPrefixInfo      *ErrorPrefixInfo
-//     - A pointer to an instance of ErrorPrefixInfo. This method
-//       will NOT change the values of internal member variables
-//       contained in this instance.
-//
-//       All data values in this ErrorPrefixInfo instance will be
-//       copied to current ErrorPrefixInfo instance
-//       ('errorPrefixInfo').
-//
-//       If this ErrorPrefixInfo instance proves to be invalid, an
-//       error will be returned.
-//
-//
-//  ePrefix                    string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix                    string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  err                        error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'.
-//
+//	err                        error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'.
 func (errorPrefixInfo *ErrorPrefixInfo) CopyIn(
 	inComingErrPrefixInfo *ErrorPrefixInfo,
 	ePrefix string) error {
@@ -89,38 +85,35 @@ func (errorPrefixInfo *ErrorPrefixInfo) CopyIn(
 // the current ErrorPrefixInfo instance, and returns that data as a
 // new instance of ErrorPrefixInfo.
 //
-//
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  ErrorPrefixInfo
-//     - If this method completes successfully, a deep copy of the
-//       current ErrorPrefixInfo instance will be returned through
-//       this parameter as a completely new instance of
-//       ErrorPrefixInfo.
+//	ErrorPrefixInfo
+//	   - If this method completes successfully, a deep copy of the
+//	     current ErrorPrefixInfo instance will be returned through
+//	     this parameter as a completely new instance of
+//	     ErrorPrefixInfo.
 //
 //
-//  error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'. The
-//       'ePrefix' text will be prefixed to the beginning of the returned
-//       error message.
-//
+//	error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'. The
+//	     'ePrefix' text will be prefixed to the beginning of the returned
+//	     error message.
 func (errorPrefixInfo *ErrorPrefixInfo) CopyOut(
 	ePrefix string) (
 	ErrorPrefixInfo,
@@ -170,29 +163,26 @@ func (errorPrefixInfo *ErrorPrefixInfo) Empty() {
 // contained in the current ErrorPrefixInfo instance are equal to
 // to those contained in input parameter, 'ePrefixInfo02'
 //
-//
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefixInfo02       *ErrorPrefixInfo
-//     - A pointer to an instance of ErrorPrefixInfo. The data
-//       values contained in this instance will be compared to
-//       those contained in the current ErrorPrefixInfo instance
-//       (errorPrefixInfo) to determine equality.
-//
+//	ePrefixInfo02       *ErrorPrefixInfo
+//	   - A pointer to an instance of ErrorPrefixInfo. The data
+//	     values contained in this instance will be compared to
+//	     those contained in the current ErrorPrefixInfo instance
+//	     (errorPrefixInfo) to determine equality.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  bool
-//     - A boolean flag signaling whether the data values contained
-//       in the current ErrorPrefixInfo instance are equal to those
-//       contained in input parameter 'ePrefixInfo02'. If the data
-//       values are equal in all respects, this returned boolean
-//       value will be set to 'true'.
-//
+//	bool
+//	   - A boolean flag signaling whether the data values contained
+//	     in the current ErrorPrefixInfo instance are equal to those
+//	     contained in input parameter 'ePrefixInfo02'. If the data
+//	     values are equal in all respects, this returned boolean
+//	     value will be set to 'true'.
 func (errorPrefixInfo *ErrorPrefixInfo) Equal(
 	ePrefixInfo02 *ErrorPrefixInfo) bool {
 
@@ -224,7 +214,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) GetErrContextStr() string {
 }
 
 // GetErrPrefixStr - Returns the Error Prefix String.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) GetErrPrefixStr() string {
 
 	if errorPrefixInfo.lock == nil {
@@ -244,7 +233,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) GetErrPrefixStr() string {
 //
 // If the returned boolean value is 'true' is signals that this
 // Error Prefix has an associated Error Context String.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) GetErrPrefixHasContextStr() bool {
 
 	if errorPrefixInfo.lock == nil {
@@ -263,7 +251,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) GetErrPrefixHasContextStr() bool {
 //
 // If the returned boolean value is 'true', it signals that this
 // ErrorPrefixInfo object is the First element in an array.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) GetIsFirstIndex() bool {
 
 	if errorPrefixInfo.lock == nil {
@@ -282,7 +269,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) GetIsFirstIndex() bool {
 //
 // If the returned boolean value is 'true', it signals that this
 // ErrorPrefixInfo object is the last element in an array.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) GetIsLastIndex() bool {
 
 	if errorPrefixInfo.lock == nil {
@@ -301,7 +287,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) GetIsLastIndex() bool {
 //
 // If the returned boolean value is 'true', it signals that this
 // ErrorPrefixInfo object IS POPULATED with valid data.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) GetIsPopulated() bool {
 
 	if errorPrefixInfo.lock == nil {
@@ -333,24 +318,22 @@ func (errorPrefixInfo *ErrorPrefixInfo) GetIsPopulated() bool {
 // If the boolean value is 'false', it signals that the current
 // ErrorPrefixInfo instance is invalid.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  --- NONE ---
+//	--- NONE ---
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  isValid             bool
-//     - If the current ErrorPrefixInfo instance, 'errorPrefixInfo',
-//       contains invalid data, this boolean value is set to 'false'.
+//	isValid             bool
+//	   - If the current ErrorPrefixInfo instance, 'errorPrefixInfo',
+//	     contains invalid data, this boolean value is set to 'false'.
 //
-//       If the current ErrorPrefixInfo instance, 'errorPrefixInfo',
-//       is valid, this boolean value is set to 'true'.
-//
+//	     If the current ErrorPrefixInfo instance, 'errorPrefixInfo',
+//	     is valid, this boolean value is set to 'true'.
 func (errorPrefixInfo *ErrorPrefixInfo) IsValidInstance() (
 	isValid bool) {
 
@@ -383,30 +366,27 @@ func (errorPrefixInfo *ErrorPrefixInfo) IsValidInstance() (
 // current ErrorPrefixInfo is invalid. In this case, the error
 // object will contain an appropriate error message.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Be sure to leave a space at the end of
-//       'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Be sure to leave a space at the end of
+//	     'ePrefix'.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If the current ErrorPrefixInfo instance, 'errorPrefixInfo',
-//       contains invalid data, a detailed error message will be
-//       returned identifying the invalid data item.
+//	error
+//	   - If the current ErrorPrefixInfo instance, 'errorPrefixInfo',
+//	     contains invalid data, a detailed error message will be
+//	     returned identifying the invalid data item.
 //
-//       If the current ErrorPrefixInfo instance, 'errorPrefixInfo',
-//       is valid, this error parameter will be set to 'nil'.
-//
+//	     If the current ErrorPrefixInfo instance, 'errorPrefixInfo',
+//	     is valid, this error parameter will be set to 'nil'.
 func (errorPrefixInfo *ErrorPrefixInfo) IsValidInstanceError(
 	ePrefix string) error {
 
@@ -433,7 +413,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) IsValidInstanceError(
 // GetLengthErrContextStr - Returns the number of characters
 // in the Error Context String. This is also known as the string
 // length and it is returned as a type unsigned integer.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) GetLengthErrContextStr() uint {
 
 	if errorPrefixInfo.lock == nil {
@@ -450,7 +429,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) GetLengthErrContextStr() uint {
 // GetLengthErrPrefixStr - Returns the number of characters in
 // the Error Prefix String. This also known as the string length
 // and it is returned as a type unsigned integer.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) GetLengthErrPrefixStr() uint {
 
 	if errorPrefixInfo.lock == nil {
@@ -466,7 +444,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) GetLengthErrPrefixStr() uint {
 
 // New - Creates and returns a new instance of type,
 // 'ErrorPrefixInfo'.
-//
 func (errorPrefixInfo ErrorPrefixInfo) New() ErrorPrefixInfo {
 
 	if errorPrefixInfo.lock == nil {
@@ -481,7 +458,6 @@ func (errorPrefixInfo ErrorPrefixInfo) New() ErrorPrefixInfo {
 }
 
 // Ptr - Returns a pointer to a new instance of ErrorPrefixInfo.
-//
 func (errorPrefixInfo ErrorPrefixInfo) Ptr() *ErrorPrefixInfo {
 
 	if errorPrefixInfo.lock == nil {
@@ -502,7 +478,6 @@ func (errorPrefixInfo ErrorPrefixInfo) Ptr() *ErrorPrefixInfo {
 // In addition, this method also calculates and set the value of
 // length or number of characters contained in the Error Context
 // String.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) SetErrContextStr(
 	errContext string) {
 
@@ -533,7 +508,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) SetErrContextStr(
 //
 // If this boolean flag is set to 'true' is signals that this
 // Error Prefix String has an associated Error Context String.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) SetErrPrefixHasContext(
 	errPrefixHasContextStr bool) {
 
@@ -553,7 +527,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) SetErrPrefixHasContext(
 // In addition, this method also calculates and set the value of
 // length or number of characters contained in the error prefix
 // string.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) SetErrPrefixStr(
 	errPrefix string) {
 
@@ -584,7 +557,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) SetErrPrefixStr(
 //
 // If the input parameter 'isFirstIndex' is 'true', it signals that
 // this ErrorPrefixInfo object is the FIRST element in an array.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) SetIsFirstIndex(isFirstIndex bool) {
 
 	if errorPrefixInfo.lock == nil {
@@ -605,7 +577,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) SetIsFirstIndex(isFirstIndex bool) {
 //
 // If the input parameter 'isLastIdx' is 'true', it signals that
 // this ErrorPrefixInfo object is the LAST element in an array.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) SetIsLastIndex(isLastIdx bool) {
 
 	if errorPrefixInfo.lock == nil {
@@ -625,7 +596,6 @@ func (errorPrefixInfo *ErrorPrefixInfo) SetIsLastIndex(isLastIdx bool) {
 //
 // If input parameter 'isPopulated' is set to 'true' it signals
 // this instance of ErrorPrefixInfo is populated with valid data.
-//
 func (errorPrefixInfo *ErrorPrefixInfo) SetIsPopulated(
 	isPopulated bool) {
 

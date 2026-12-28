@@ -10,7 +10,6 @@ type errPrefixDelimitersMechanics struct {
 }
 
 // ptr - Returns a pointer to a new instance of errPrefixDelimitersMechanics.
-//
 func (ePrefDelimitersMech errPrefixDelimitersMechanics) ptr() *errPrefixDelimitersMechanics {
 
 	if ePrefDelimitersMech.lock == nil {
@@ -33,76 +32,73 @@ func (ePrefDelimitersMech errPrefixDelimitersMechanics) ptr() *errPrefixDelimite
 // The new values are generated from string values submitted as
 // input parameters.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefDelimiters            *ErrPrefixDelimiters
-//     - A pointer to an instance of ErrPrefixDelimiters. All of
-//       the data value encapsulated by this instance will be
-//       deleted, overwritten and replaced with new data values
-//       generated from the following input parameters.
+//	ePrefDelimiters            *ErrPrefixDelimiters
+//	   - A pointer to an instance of ErrPrefixDelimiters. All of
+//	     the data value encapsulated by this instance will be
+//	     deleted, overwritten and replaced with new data values
+//	     generated from the following input parameters.
 //
 //
-//  newLinePrefixDelimiters    string
-//     - The contents of this string will be used to parse error
-//       prefix strings on separate lines of text.
+//	newLinePrefixDelimiters    string
+//	   - The contents of this string will be used to parse error
+//	     prefix strings on separate lines of text.
 //
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
-//
-//
-//  inLinePrefixDelimiters     string
-//     - The contents of this string will be used to separate
-//       multiple error prefix elements within a single line of
-//       text.
-//
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
 //
 //
-//  newLineContextDelimiters   string
-//     - The contents of this string will be used to parse error
-//       context elements on separate lines of text.
+//	inLinePrefixDelimiters     string
+//	   - The contents of this string will be used to separate
+//	     multiple error prefix elements within a single line of
+//	     text.
 //
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
-//
-//
-//  inLineContextDelimiters    string
-//     - The contents of this string will be used to separate
-//       multiple error context elements within a single line of
-//       text.
-//
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
 //
 //
-//  ePrefix                    string
-//     - A string containing the name of the function which called
-//       this method. If an error occurs this string will be
-//       prefixed to the beginning of the returned error message.
+//	newLineContextDelimiters   string
+//	   - The contents of this string will be used to parse error
+//	     context elements on separate lines of text.
 //
-//       This parameter is optional. If an error prefix is not
-//       required, submit an empty string for this parameter ("").
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
 //
+//
+//	inLineContextDelimiters    string
+//	   - The contents of this string will be used to separate
+//	     multiple error context elements within a single line of
+//	     text.
+//
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
+//
+//
+//	ePrefix                    string
+//	   - A string containing the name of the function which called
+//	     this method. If an error occurs this string will be
+//	     prefixed to the beginning of the returned error message.
+//
+//	     This parameter is optional. If an error prefix is not
+//	     required, submit an empty string for this parameter ("").
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'.
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'.
 //
-//       If errors are encountered during processing, the returned
-//       error Type will encapsulate an error message.
+//	     If errors are encountered during processing, the returned
+//	     error Type will encapsulate an error message.
 //
-//       In the event of an error, the value of parameter
-//       'ePrefix' will be prefixed and attached to the beginning
-//       of the error message.
-//
+//	     In the event of an error, the value of parameter
+//	     'ePrefix' will be prefixed and attached to the beginning
+//	     of the error message.
 func (ePrefDelimitersMech *errPrefixDelimitersMechanics) setErrPrefDelimiters(
 	ePrefDelimiters *ErrPrefixDelimiters,
 	newLinePrefixDelimiters string,
@@ -197,7 +193,6 @@ func (ePrefDelimitersMech *errPrefixDelimitersMechanics) setErrPrefDelimiters(
 // setToDefault - Receives a pointer to an instance of
 // ErrPrefixDelimiters and proceeds to set the data values for this
 // instance to those of the system default.
-//
 func (ePrefDelimitersMech *errPrefixDelimitersMechanics) setToDefault(
 	ePrefDelimiters *ErrPrefixDelimiters,
 	ePrefix string) (

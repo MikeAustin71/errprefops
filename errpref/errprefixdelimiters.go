@@ -8,7 +8,6 @@ import (
 // ErrPrefixDelimiters - This type is used to store and transport
 // the string delimiters used in parsing error prefix and error
 // context strings.
-//
 type ErrPrefixDelimiters struct {
 	inLinePrefixDelimiter      string // Error Prefix in-line string delimiters
 	lenInLinePrefixDelimiter   uint   // Length of Error Prefix in-line string delimiter
@@ -25,43 +24,39 @@ type ErrPrefixDelimiters struct {
 // proceeds to copy the internal member data variable values to the
 // current ErrPrefixDelimiters instance.
 //
-//
 // ----------------------------------------------------------------
 //
-// Input Parameters
+// # Input Parameters
+//
+//	incomingDelimiters         *ErrPrefixDelimiters
+//	   - A pointer to an instance of ErrPrefixDelimiters. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this instance.
+//
+//	     All data values in this ErrPrefixDelimiters instance will
+//	     be copied to current ErrPrefixDelimiters instance
+//	     ('ePrefDelims').
+//
+//	     If this ErrPrefixDelimiters instance proves to be invalid,
+//	     an error will be returned.
 //
 //
-//  incomingDelimiters         *ErrPrefixDelimiters
-//     - A pointer to an instance of ErrPrefixDelimiters. This method
-//       will NOT change the values of internal member variables
-//       contained in this instance.
-//
-//       All data values in this ErrPrefixDelimiters instance will
-//       be copied to current ErrPrefixDelimiters instance
-//       ('ePrefDelims').
-//
-//       If this ErrPrefixDelimiters instance proves to be invalid,
-//       an error will be returned.
-//
-//
-//  ePrefix                    string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix                    string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  err                        error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'.
-//
+//	err                        error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'.
 func (ePrefDelims *ErrPrefixDelimiters) CopyIn(
 	incomingDelimiters *ErrPrefixDelimiters,
 	ePrefix string) error {
@@ -89,38 +84,35 @@ func (ePrefDelims *ErrPrefixDelimiters) CopyIn(
 // returned copy and the current ErrPrefixDelimiters instance are
 // identical in all respects.
 //
-//
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  ErrPrefixDelimiters
-//     - If this method completes successfully, a deep copy of the
-//       current ErrPrefixDelimiters instance will be returned through
-//       this parameter as a completely new instance of
-//       ErrPrefixDelimiters.
+//	ErrPrefixDelimiters
+//	   - If this method completes successfully, a deep copy of the
+//	     current ErrPrefixDelimiters instance will be returned through
+//	     this parameter as a completely new instance of
+//	     ErrPrefixDelimiters.
 //
 //
-//  error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'. The
-//       'ePrefix' text will be prefixed to the beginning of the returned
-//       error message.
-//
+//	error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'. The
+//	     'ePrefix' text will be prefixed to the beginning of the returned
+//	     error message.
 func (ePrefDelims *ErrPrefixDelimiters) CopyOut(
 	ePrefix string) (
 	ErrPrefixDelimiters,
@@ -146,7 +138,6 @@ func (ePrefDelims *ErrPrefixDelimiters) CopyOut(
 
 // Empty - This method will overwrite and reset all internal
 // member variables to their zero values.
-//
 func (ePrefDelims *ErrPrefixDelimiters) Empty() {
 
 	if ePrefDelims.lock == nil {
@@ -169,33 +160,29 @@ func (ePrefDelims *ErrPrefixDelimiters) Empty() {
 // that instance are equal to those in the current
 // ErrPrefixDelimiters instance.
 //
-//
 // ----------------------------------------------------------------
 //
-// Input Parameters
+// # Input Parameters
 //
-//
-//  incomingDelimiters  *ErrPrefixDelimiters
-//     - A pointer to an instance of ErrPrefixDelimiters. The
-//       internal data values encapsulated by this object will be
-//       compared to those contained in the current
-//       ErrPrefixDelimiters instance. If the data values are
-//       equal, a boolean flag of 'true' will be returned.
-//
+//	incomingDelimiters  *ErrPrefixDelimiters
+//	   - A pointer to an instance of ErrPrefixDelimiters. The
+//	     internal data values encapsulated by this object will be
+//	     compared to those contained in the current
+//	     ErrPrefixDelimiters instance. If the data values are
+//	     equal, a boolean flag of 'true' will be returned.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  areEqual            bool
-//     - This method will compare the data values encapsulated by
-//       the input parameter, 'incomingDelimiters' and the current
-//       ErrPrefixDelimiters instance. If the data values are
-//       equivalent, this boolean flag will be set to 'true'.
+//	areEqual            bool
+//	   - This method will compare the data values encapsulated by
+//	     the input parameter, 'incomingDelimiters' and the current
+//	     ErrPrefixDelimiters instance. If the data values are
+//	     equivalent, this boolean flag will be set to 'true'.
 //
-//       If the data values are NOT equivalent, this parameter will
-//       be set to 'false'.
-//
+//	     If the data values are NOT equivalent, this parameter will
+//	     be set to 'false'.
 func (ePrefDelims *ErrPrefixDelimiters) Equal(
 	incomingDelimiters *ErrPrefixDelimiters) (
 	areEqual bool) {
@@ -248,7 +235,6 @@ func (ePrefDelims *ErrPrefixDelimiters) GetInLinePrefixDelimiter() string {
 // GetLengthInLineContextDelimiter - Returns the number of
 // characters in the 'In Line Context Delimiter' string as an unsigned
 // integer.
-//
 func (ePrefDelims *ErrPrefixDelimiters) GetLengthInLineContextDelimiter() uint {
 
 	if ePrefDelims.lock == nil {
@@ -272,7 +258,6 @@ func (ePrefDelims *ErrPrefixDelimiters) GetLengthInLineContextDelimiter() uint {
 // GetLengthInLinePrefixDelimiter - Returns the number of
 // characters in the 'In Line Prefix Delimiter' string as an unsigned
 // integer.
-//
 func (ePrefDelims *ErrPrefixDelimiters) GetLengthInLinePrefixDelimiter() uint {
 
 	if ePrefDelims.lock == nil {
@@ -296,7 +281,6 @@ func (ePrefDelims *ErrPrefixDelimiters) GetLengthInLinePrefixDelimiter() uint {
 // GetLengthNewLineContextDelimiter - Returns the number of
 // characters in the 'New Line Context Delimiter' string as an
 // unsigned integer.
-//
 func (ePrefDelims *ErrPrefixDelimiters) GetLengthNewLineContextDelimiter() uint {
 
 	if ePrefDelims.lock == nil {
@@ -320,7 +304,6 @@ func (ePrefDelims *ErrPrefixDelimiters) GetLengthNewLineContextDelimiter() uint 
 // GetLengthNewLinePrefixDelimiter - Returns the number of
 // characters in the 'New Line Prefix Delimiter' string as an unsigned
 // integer.
-//
 func (ePrefDelims *ErrPrefixDelimiters) GetLengthNewLinePrefixDelimiter() uint {
 
 	if ePrefDelims.lock == nil {
@@ -379,29 +362,26 @@ func (ePrefDelims *ErrPrefixDelimiters) GetNewLinePrefixDelimiter() string {
 // that the current ErrPrefixDelimiters instance is valid in all
 // respects.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  --- NONE ---
-//
+//	--- NONE ---
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  bool
-//     - This boolean flag signals whether the current
-//       ErrPrefixDelimiters instance is valid.
+//	bool
+//	   - This boolean flag signals whether the current
+//	     ErrPrefixDelimiters instance is valid.
 //
-//       If this method returns a value of 'false', it signals that
-//       the current ErrPrefixDelimiters instance is invalid.
+//	     If this method returns a value of 'false', it signals that
+//	     the current ErrPrefixDelimiters instance is invalid.
 //
-//       If this method returns a value of 'true', it signals that
-//       the current ErrPrefixDelimiters instance is valid in all
-//       respects.
-//
+//	     If this method returns a value of 'true', it signals that
+//	     the current ErrPrefixDelimiters instance is valid in all
+//	     respects.
 func (ePrefDelims *ErrPrefixDelimiters) IsValidInstance() bool {
 
 	if ePrefDelims.lock == nil {
@@ -432,30 +412,27 @@ func (ePrefDelims *ErrPrefixDelimiters) IsValidInstance() bool {
 // it signals that the current ErrPrefixDelimiters instance is
 // valid in all respects.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this returned error type is set equal to 'nil', it
-//       signals that the current ErrPrefixDelimiters is valid in
-//       all respects.
+//	error
+//	   - If this returned error type is set equal to 'nil', it
+//	     signals that the current ErrPrefixDelimiters is valid in
+//	     all respects.
 //
-//       If this returned error type is NOT equal to 'nil', it
-//       signals that the current ErrPrefixDelimiters is invalid.
-//
+//	     If this returned error type is NOT equal to 'nil', it
+//	     signals that the current ErrPrefixDelimiters is invalid.
 func (ePrefDelims *ErrPrefixDelimiters) IsValidInstanceError(
 	ePrefix string) error {
 
@@ -481,78 +458,75 @@ func (ePrefDelims *ErrPrefixDelimiters) IsValidInstanceError(
 // New - Returns a new instance of ErrPrefixDelimiters generated
 // from the string values passed as input parameters.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  newLinePrefixDelimiters    string
-//     - The contents of this string will be used to parse error
-//       prefix strings on separate lines of text.
+//	newLinePrefixDelimiters    string
+//	   - The contents of this string will be used to parse error
+//	     prefix strings on separate lines of text.
 //
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
-//
-//
-//  inLinePrefixDelimiters     string
-//     - The contents of this string will be used to separate
-//       multiple error prefix elements within a single line of
-//       text.
-//
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
 //
 //
-//  newLineContextDelimiters   string
-//     - The contents of this string will be used to parse error
-//       context elements on separate lines of text.
+//	inLinePrefixDelimiters     string
+//	   - The contents of this string will be used to separate
+//	     multiple error prefix elements within a single line of
+//	     text.
 //
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
-//
-//
-//  inLineContextDelimiters    string
-//     - The contents of this string will be used to separate
-//       multiple error context elements within a single line of
-//       text.
-//
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
 //
 //
-//  ePrefix                    string
-//     - A string containing the name of the function which called
-//       this method. If an error occurs this string will be
-//       prefixed to the beginning of the returned error message.
+//	newLineContextDelimiters   string
+//	   - The contents of this string will be used to parse error
+//	     context elements on separate lines of text.
 //
-//       This parameter is optional. If an error prefix is not
-//       required, submit an empty string for this parameter ("").
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
 //
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
 //
+//	inLineContextDelimiters    string
+//	   - The contents of this string will be used to separate
+//	     multiple error context elements within a single line of
+//	     text.
+//
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
+//
+//
+//	ePrefix                    string
+//	   - A string containing the name of the function which called
+//	     this method. If an error occurs this string will be
+//	     prefixed to the beginning of the returned error message.
+//
+//	     This parameter is optional. If an error prefix is not
+//	     required, submit an empty string for this parameter ("").
+//
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  ErrPrefixDelimiters
-//     - If this method completes successfully, this parameter will
-//       return a new fully populated instance of
-//       ErrPrefixDelimiters.
+//	ErrPrefixDelimiters
+//	   - If this method completes successfully, this parameter will
+//	     return a new fully populated instance of
+//	     ErrPrefixDelimiters.
 //
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'.
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'.
 //
-//       If errors are encountered during processing, the returned
-//       error Type will encapsulate an error message.
+//	     If errors are encountered during processing, the returned
+//	     error Type will encapsulate an error message.
 //
-//       In the event of an error, the value of parameter
-//       'ePrefix' will be prefixed and attached to the beginning
-//       of the error message.
-//
+//	     In the event of an error, the value of parameter
+//	     'ePrefix' will be prefixed and attached to the beginning
+//	     of the error message.
 func (ePrefDelims ErrPrefixDelimiters) New(
 	newLinePrefixDelimiters string,
 	inLinePrefixDelimiters string,
@@ -593,16 +567,15 @@ func (ePrefDelims ErrPrefixDelimiters) New(
 //
 // The system default string delimiters are listed as follows:
 //
-//    New Line Error Prefix Delimiter = "\n"
-//    In-Line Error Prefix Delimiter  = " - "
-//    New Line Error Context Delimiter = "\n :  "
-//    In-Line Error Context Delimiter = " : "
+//	New Line Error Prefix Delimiter = "\n"
+//	In-Line Error Prefix Delimiter  = " - "
+//	New Line Error Context Delimiter = "\n :  "
+//	In-Line Error Context Delimiter = " : "
 //
 // String delimiters are used to parse raw input strings and
 // separate error prefix and error context elements. In addition,
 // string delimiters are used to join error prefix and error
 // context elements for output or presentation text.
-//
 func (ePrefDelims ErrPrefixDelimiters) NewDefaults() ErrPrefixDelimiters {
 
 	if ePrefDelims.lock == nil {
@@ -636,69 +609,66 @@ func (ePrefDelims ErrPrefixDelimiters) NewDefaults() ErrPrefixDelimiters {
 // All existing delimiter information in this ErrPrefixDelimiters
 // instance will be overwritten, deleted and replaced.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  newLinePrefixDelimiters    string
-//     - The contents of this string will be used to parse error
-//       prefix strings on separate lines of text.
+//	newLinePrefixDelimiters    string
+//	   - The contents of this string will be used to parse error
+//	     prefix strings on separate lines of text.
 //
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
-//
-//
-//  inLinePrefixDelimiters     string
-//     - The contents of this string will be used to separate
-//       multiple error prefix elements within a single line of
-//       text.
-//
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
 //
 //
-//  newLineContextDelimiters   string
-//     - The contents of this string will be used to parse error
-//       context elements on separate lines of text.
+//	inLinePrefixDelimiters     string
+//	   - The contents of this string will be used to separate
+//	     multiple error prefix elements within a single line of
+//	     text.
 //
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
-//
-//
-//  inLineContextDelimiters    string
-//     - The contents of this string will be used to separate
-//       multiple error context elements within a single line of
-//       text.
-//
-//       If an empty string (string length zero) is passed for this
-//       parameter, an error will be returned.
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
 //
 //
-//  ePrefix                    string
-//     - A string containing the name of the function which called
-//       this method. If an error occurs this string will be
-//       prefixed to the beginning of the returned error message.
+//	newLineContextDelimiters   string
+//	   - The contents of this string will be used to parse error
+//	     context elements on separate lines of text.
 //
-//       This parameter is optional. If an error prefix is not
-//       required, submit an empty string for this parameter ("").
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
 //
+//
+//	inLineContextDelimiters    string
+//	   - The contents of this string will be used to separate
+//	     multiple error context elements within a single line of
+//	     text.
+//
+//	     If an empty string (string length zero) is passed for this
+//	     parameter, an error will be returned.
+//
+//
+//	ePrefix                    string
+//	   - A string containing the name of the function which called
+//	     this method. If an error occurs this string will be
+//	     prefixed to the beginning of the returned error message.
+//
+//	     This parameter is optional. If an error prefix is not
+//	     required, submit an empty string for this parameter ("").
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'.
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'.
 //
-//       If errors are encountered during processing, the returned
-//       error Type will encapsulate an error message.
+//	     If errors are encountered during processing, the returned
+//	     error Type will encapsulate an error message.
 //
-//       In the event of an error, the value of parameter
-//       'ePrefix' will be prefixed and attached to the beginning
-//       of the error message.
-//
+//	     In the event of an error, the value of parameter
+//	     'ePrefix' will be prefixed and attached to the beginning
+//	     of the error message.
 func (ePrefDelims *ErrPrefixDelimiters) SetDelimiters(
 	newLinePrefixDelimiters string,
 	inLinePrefixDelimiters string,
@@ -731,7 +701,6 @@ func (ePrefDelims *ErrPrefixDelimiters) SetDelimiters(
 // This method also sets the line length value for this parameter
 // and stores it in an internal member variable. This value may
 // be accessed through a 'Getter' method.
-//
 func (ePrefDelims *ErrPrefixDelimiters) SetInLineContextDelimiter(
 	inLineContextDelimiter string) {
 
@@ -756,7 +725,6 @@ func (ePrefDelims *ErrPrefixDelimiters) SetInLineContextDelimiter(
 // This method also sets the line length value for this parameter
 // and stores it in an internal member variable. This value may
 // be accessed through a 'Getter' method.
-//
 func (ePrefDelims *ErrPrefixDelimiters) SetInLinePrefixDelimiter(
 	inLinePrefixDelimiter string) {
 
@@ -781,7 +749,6 @@ func (ePrefDelims *ErrPrefixDelimiters) SetInLinePrefixDelimiter(
 // This method also sets the line length value for this parameter
 // and stores it in an internal member variable. This value may
 // be accessed through a 'Getter' method.
-//
 func (ePrefDelims *ErrPrefixDelimiters) SetNewLineContextDelimiter(
 	newLineContextDelimiter string) {
 
@@ -806,7 +773,6 @@ func (ePrefDelims *ErrPrefixDelimiters) SetNewLineContextDelimiter(
 // This method also sets the line length value for this parameter
 // and stores it in an internal member variable. This value may
 // be accessed through a 'Getter' method.
-//
 func (ePrefDelims *ErrPrefixDelimiters) SetNewLinePrefixDelimiter(
 	newLinePrefixDelimiter string) {
 
@@ -830,7 +796,6 @@ func (ePrefDelims *ErrPrefixDelimiters) SetNewLinePrefixDelimiter(
 // the line lengths for all delimiters. These values are stored in
 // internal member variables and may be accessed using 'Getter'
 // methods.
-//
 func (ePrefDelims *ErrPrefixDelimiters) SetLineLengthValues() {
 
 	if ePrefDelims.lock == nil {
@@ -858,7 +823,6 @@ func (ePrefDelims *ErrPrefixDelimiters) SetLineLengthValues() {
 
 // String - Returns a string listing the values of the member
 // variables for the current ErrPrefixDelimiters instance.
-//
 func (ePrefDelims ErrPrefixDelimiters) String() string {
 
 	if ePrefDelims.lock == nil {
@@ -917,11 +881,10 @@ func (ePrefDelims ErrPrefixDelimiters) String() string {
 //
 // The system default string delimiters are listed as follows:
 //
-//    New Line Error Prefix Delimiter = "\n"
-//    In-Line Error Prefix Delimiter  = " - "
-//    New Line Error Context Delimiter = "\n :  "
-//    In-Line Error Context Delimiter = " : "
-//
+//	New Line Error Prefix Delimiter = "\n"
+//	In-Line Error Prefix Delimiter  = " - "
+//	New Line Error Context Delimiter = "\n :  "
+//	In-Line Error Context Delimiter = " : "
 func (ePrefDelims *ErrPrefixDelimiters) SetToDefault() {
 
 	if ePrefDelims.lock == nil {
@@ -944,11 +907,10 @@ func (ePrefDelims *ErrPrefixDelimiters) SetToDefault() {
 //
 // The system default string delimiters are listed as follows:
 //
-//    New Line Error Prefix Delimiter = "\n"
-//    In-Line Error Prefix Delimiter  = " - "
-//    New Line Error Context Delimiter = "\n :  "
-//    In-Line Error Context Delimiter = " : "
-//
+//	New Line Error Prefix Delimiter = "\n"
+//	In-Line Error Prefix Delimiter  = " - "
+//	New Line Error Context Delimiter = "\n :  "
+//	In-Line Error Context Delimiter = " : "
 func (ePrefDelims *ErrPrefixDelimiters) SetToDefaultIfEmpty() {
 
 	if ePrefDelims.lock == nil {

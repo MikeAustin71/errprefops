@@ -23,50 +23,48 @@ type errorPrefixInfoElectron struct {
 //
 // Input Parameters
 //
-//  targetErrPrefixInfo        *ErrorPrefixInfo
-//     - A pointer to an instance of ErrorPrefixInfo. This method
-//       WILL CHANGE AND OVERWRITE all values of internal member
-//       variables encapsulated in this object to achieve the
-//       method's objectives.
+//	targetErrPrefixInfo        *ErrorPrefixInfo
+//	   - A pointer to an instance of ErrorPrefixInfo. This method
+//	     WILL CHANGE AND OVERWRITE all values of internal member
+//	     variables encapsulated in this object to achieve the
+//	     method's objectives.
 //
-//       This ErrorPrefixInfo instance will receive all the data
-//       values contained from input parameter
-//       'inComingErrPrefixInfo'. When the copy operation is
-//       completed, the data values in 'targetErrPrefixInfo' will be
-//       identical to those contained in input parameter,
-//       'inComingErrPrefixInfo'.
-//
-//
-//  inComingErrPrefixInfo      *ErrorPrefixInfo
-//     - A pointer to an instance of ErrorPrefixInfo. This method
-//       will NOT change the values of internal member variables
-//       contained in this instance.
-//
-//       All data values in this ErrorPrefixInfo instance will be
-//       copied to input parameter 'targetErrPrefixInfo'.
-//
-//       If this ErrorPrefixInfo instance proves to be invalid, an
-//       error will be returned.
+//	     This ErrorPrefixInfo instance will receive all the data
+//	     values contained from input parameter
+//	     'inComingErrPrefixInfo'. When the copy operation is
+//	     completed, the data values in 'targetErrPrefixInfo' will be
+//	     identical to those contained in input parameter,
+//	     'inComingErrPrefixInfo'.
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Be sure to leave a space at the end of
-//       'ePrefix'.
+//	inComingErrPrefixInfo      *ErrorPrefixInfo
+//	   - A pointer to an instance of ErrorPrefixInfo. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this instance.
 //
+//	     All data values in this ErrorPrefixInfo instance will be
+//	     copied to input parameter 'targetErrPrefixInfo'.
+//
+//	     If this ErrorPrefixInfo instance proves to be invalid, an
+//	     error will be returned.
+//
+//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Be sure to leave a space at the end of
+//	     'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  err                 error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'.
-//
+//	err                 error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'.
 func (ePrefInfoElectron *errorPrefixInfoElectron) copyIn(
 	targetErrPrefixInfo *ErrorPrefixInfo,
 	inComingErrPrefixInfo *ErrorPrefixInfo,
@@ -141,45 +139,42 @@ func (ePrefInfoElectron *errorPrefixInfoElectron) copyIn(
 // input parameter 'errPrefixInfo' and returns that data as a new
 // instance ErrorPrefixInfo.
 //
-//
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  errPrefixInfo       *ErrorPrefixInfo
-//     - A pointer to an instance of ErrorPrefixInfo. This method
-//       will NOT change the values of internal member variables
-//       contained in this object.
+//	errPrefixInfo       *ErrorPrefixInfo
+//	   - A pointer to an instance of ErrorPrefixInfo. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this object.
 //
-//       If this ErrorPrefixInfo instance proves to be invalid, an
-//       error will be returned.
+//	     If this ErrorPrefixInfo instance proves to be invalid, an
+//	     error will be returned.
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  ErrorPrefixInfo
-//     - If this method completes successfully, a deep copy of
-//       input parameter 'errPrefixInfo' will be returned.
+//	ErrorPrefixInfo
+//	   - If this method completes successfully, a deep copy of
+//	     input parameter 'errPrefixInfo' will be returned.
 //
 //
-//  error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'. The
-//       'ePrefix' text will be prefixed to the beginning of the returned
-//       error message.
-//
+//	error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'. The
+//	     'ePrefix' text will be prefixed to the beginning of the returned
+//	     error message.
 func (ePrefInfoElectron *errorPrefixInfoElectron) copyOut(
 	errPrefixInfo *ErrorPrefixInfo,
 	ePrefix string) (
@@ -255,33 +250,30 @@ func (ePrefInfoElectron *errorPrefixInfoElectron) copyOut(
 // data values of two ErrorPrefixInfo objects are equal
 // in all respects.
 //
-//
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefixInfo01       *ErrorPrefixInfo
-//     - A pointer to an instance of ErrorPrefixInfo. The data
-//       values contained in this instance will be compared to
-//       those contained in 'ePrefixInfo02' to determine equality.
+//	ePrefixInfo01       *ErrorPrefixInfo
+//	   - A pointer to an instance of ErrorPrefixInfo. The data
+//	     values contained in this instance will be compared to
+//	     those contained in 'ePrefixInfo02' to determine equality.
 //
 //
-//  ePrefixInfo02       *ErrorPrefixInfo
-//     - A pointer to an instance of ErrorPrefixInfo. The data
-//       values contained in this instance will be compared to
-//       those contained in 'ePrefixInfo01' to determine equality.
-//
+//	ePrefixInfo02       *ErrorPrefixInfo
+//	   - A pointer to an instance of ErrorPrefixInfo. The data
+//	     values contained in this instance will be compared to
+//	     those contained in 'ePrefixInfo01' to determine equality.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  bool
-//     - A boolean flag signaling whether the data values contained
-//       in 'ePrefixInfo01' and 'ePrefixInfo02' are equal in all
-//       respects. If the data values are equal, this returned
-//       boolean value will be set to 'true'.
-//
+//	bool
+//	   - A boolean flag signaling whether the data values contained
+//	     in 'ePrefixInfo01' and 'ePrefixInfo02' are equal in all
+//	     respects. If the data values are equal, this returned
+//	     boolean value will be set to 'true'.
 func (ePrefInfoElectron *errorPrefixInfoElectron) equal(
 	ePrefixInfo01 *ErrorPrefixInfo,
 	ePrefixInfo02 *ErrorPrefixInfo) bool {
@@ -344,7 +336,6 @@ func (ePrefInfoElectron *errorPrefixInfoElectron) equal(
 
 // ptr() - Returns a pointer to a new instance of
 // ePrefixLineLenCalcQuark.
-//
 func (ePrefInfoElectron errorPrefixInfoElectron) ptr() *errorPrefixInfoElectron {
 
 	if ePrefInfoElectron.lock == nil {

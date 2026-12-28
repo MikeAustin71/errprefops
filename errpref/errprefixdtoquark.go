@@ -20,7 +20,6 @@ type errPrefixDtoQuark struct {
 // Note: After completing the deletion operation, this method will
 // set the appropriate flags on the last Error Prefix Information
 // object in the modified collection.
-//
 func (ePrefDtoQuark *errPrefixDtoQuark) deleteLastErrPrefixInfo(
 	ePrefixDto *ErrPrefixDto,
 	errPrefStr string) (
@@ -95,7 +94,6 @@ func (ePrefDtoQuark *errPrefixDtoQuark) deleteLastErrPrefixInfo(
 // and error context information. When completed, the ErrPrefixDto
 // object's collection of ErrorPrefixInfo elements will be set to
 // 'nil'.
-//
 func (ePrefDtoQuark *errPrefixDtoQuark) emptyErrPrefInfoCollection(
 	ePrefixDto *ErrPrefixDto,
 	errPrefStr string) error {
@@ -136,7 +134,6 @@ func (ePrefDtoQuark *errPrefixDtoQuark) emptyErrPrefInfoCollection(
 // newZeroErrPrefixDto - Returns a new instance of ErrPrefixDto
 // with all internal member variables set to their initial or zero
 // values.
-//
 func (ePrefDtoQuark *errPrefixDtoQuark) newZeroErrPrefixDto() ErrPrefixDto {
 
 	if ePrefDtoQuark.lock == nil {
@@ -170,7 +167,6 @@ func (ePrefDtoQuark *errPrefixDtoQuark) newZeroErrPrefixDto() ErrPrefixDto {
 // normalizeErrPrefixDto - Receives a pointer to an instance of
 // ErrPrefixDto and proceeds to set any uninitialized member variables
 // to their zero values.
-//
 func (ePrefDtoQuark *errPrefixDtoQuark) normalizeErrPrefixDto(
 	ePrefixDto *ErrPrefixDto) {
 
@@ -203,7 +199,6 @@ func (ePrefDtoQuark *errPrefixDtoQuark) normalizeErrPrefixDto(
 }
 
 // ptr - Returns a pointer to a new instance of errPrefixDtoQuark.
-//
 func (ePrefDtoQuark errPrefixDtoQuark) ptr() *errPrefixDtoQuark {
 
 	if ePrefDtoQuark.lock == nil {
@@ -224,43 +219,40 @@ func (ePrefDtoQuark errPrefixDtoQuark) ptr() *errPrefixDtoQuark {
 // The purpose of this diagnostic review is to determine whether
 // this ErrPrefixDto instance is valid in all respects.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefixDto          *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. This object
-//       will be evaluated to determine whether or not it is a
-//       valid instance.
+//	ePrefixDto          *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. This object
+//	     will be evaluated to determine whether or not it is a
+//	     valid instance.
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the
-//       calling method or methods. Be sure to leave a space at the
-//       end of 'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the
+//	     calling method or methods. Be sure to leave a space at the
+//	     end of 'ePrefix'.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  isValid             bool
-//     - This returned boolean value will signal whether the input
-//       parameter, 'ePrefixDto', is valid, or not. If the
-//       'errPrefixDto' object contains valid data, this method
-//       returns 'true'. If the data is invalid, this method will
-//       return 'false'.
+//	isValid             bool
+//	   - This returned boolean value will signal whether the input
+//	     parameter, 'ePrefixDto', is valid, or not. If the
+//	     'errPrefixDto' object contains valid data, this method
+//	     returns 'true'. If the data is invalid, this method will
+//	     return 'false'.
 //
-//  err                 error
-//     - If the input parameter object, 'errPrefixDto', contains
-//       invalid data, a detailed error message will be returned
-//       identifying the invalid data item.
+//	err                 error
+//	   - If the input parameter object, 'errPrefixDto', contains
+//	     invalid data, a detailed error message will be returned
+//	     identifying the invalid data item.
 //
-//       If the input parameter object, 'errPrefixDto', is valid,
-//       this error parameter will be set to 'nil'.
-//
+//	     If the input parameter object, 'errPrefixDto', is valid,
+//	     this error parameter will be set to 'nil'.
 func (ePrefDtoQuark *errPrefixDtoQuark) testValidityOfErrPrefixDto(
 	ePrefixDto *ErrPrefixDto,
 	errPrefStr string) (

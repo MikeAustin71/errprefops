@@ -10,7 +10,6 @@ type errPrefixDtoElectron struct {
 }
 
 // ptr - Returns a pointer to a new instance of errPrefixDtoElectron.
-//
 func (ePrefDtoElectron errPrefixDtoElectron) ptr() *errPrefixDtoElectron {
 
 	if ePrefDtoElectron.lock == nil {
@@ -29,7 +28,6 @@ func (ePrefDtoElectron errPrefixDtoElectron) ptr() *errPrefixDtoElectron {
 // emptyErrorPrefixDto - Receives a pointer to an instance of
 // ErrPrefixDto and proceeds to set all of the internal member
 // variables to their zero value.
-//
 func (ePrefDtoElectron errPrefixDtoElectron) emptyErrorPrefixDto(
 	ePrefixDto *ErrPrefixDto,
 	errPrefStr string) error {
@@ -78,7 +76,6 @@ func (ePrefDtoElectron errPrefixDtoElectron) emptyErrorPrefixDto(
 // newZeroErrPrefixDto - Returns a pointer to a new instance of
 // ErrPrefixDto with all internal member variables set to their
 // initial or zero values.
-//
 func (ePrefDtoElectron *errPrefixDtoElectron) newPtrZeroErrPrefixDto() *ErrPrefixDto {
 
 	if ePrefDtoElectron.lock == nil {

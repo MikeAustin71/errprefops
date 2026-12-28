@@ -12,7 +12,6 @@ type errPrefixDelimitersQuark struct {
 // empty - Receives a pointer to an instance of ErrPrefixDelimiters
 // and proceeds to reset all internal member variables to their
 // zero values.
-//
 func (ePrefDelimsQuark *errPrefixDelimitersQuark) empty(
 	delimiters *ErrPrefixDelimiters,
 	ePrefix string) (
@@ -50,7 +49,6 @@ func (ePrefDelimsQuark *errPrefixDelimitersQuark) empty(
 }
 
 // ptr - Returns a pointer to a new instance of errPrefixDelimitersQuark.
-//
 func (ePrefDelimsQuark errPrefixDelimitersQuark) ptr() *errPrefixDelimitersQuark {
 
 	if ePrefDelimsQuark.lock == nil {
@@ -72,43 +70,40 @@ func (ePrefDelimsQuark errPrefixDelimitersQuark) ptr() *errPrefixDelimitersQuark
 // determine whether this ErrPrefixDelimiters instance is valid in all
 // respects.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  delimiters          *ErrPrefixDelimiters
-//     - A pointer to an instance of ErrPrefixDelimiters. This object
-//       will be evaluated to determine whether or not it is a
-//       valid instance.
+//	delimiters          *ErrPrefixDelimiters
+//	   - A pointer to an instance of ErrPrefixDelimiters. This object
+//	     will be evaluated to determine whether or not it is a
+//	     valid instance.
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Be sure to leave a space at the end of
-//       'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Be sure to leave a space at the end of
+//	     'ePrefix'.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  isValid             bool
-//     - This returned boolean value will signal whether the input
-//       parameter, 'delimiters', is valid, or not. If the
-//       'errPrefixDto' object contains valid data,  this method
-//       returns 'true'. If the data is invalid, this method will
-//       return 'false'.
+//	isValid             bool
+//	   - This returned boolean value will signal whether the input
+//	     parameter, 'delimiters', is valid, or not. If the
+//	     'errPrefixDto' object contains valid data,  this method
+//	     returns 'true'. If the data is invalid, this method will
+//	     return 'false'.
 //
-//  err                 error
-//     - If the input parameter object, 'errPrefixDto', contains
-//       invalid data, a detailed error message will be returned
-//       identifying the invalid data item.
+//	err                 error
+//	   - If the input parameter object, 'errPrefixDto', contains
+//	     invalid data, a detailed error message will be returned
+//	     identifying the invalid data item.
 //
-//       If the input parameter object, 'errPrefixDto', is valid,
-//       this error parameter will be set to 'nil'.
-//
+//	     If the input parameter object, 'errPrefixDto', is valid,
+//	     this error parameter will be set to 'nil'.
 func (ePrefDelimsQuark *errPrefixDelimitersQuark) testValidityOfErrPrefixDelimiters(
 	delimiters *ErrPrefixDelimiters,
 	ePrefix string) (

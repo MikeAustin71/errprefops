@@ -86,7 +86,6 @@ func (ePrefixDtoAtom *errPrefixDtoAtom) addTwoDimensionalStringArray(
 //
 // If the data values for the two ErrPrefixDto objects ARE NOT
 // EQUAL, this method will return 'false'.
-//
 func (ePrefixDtoAtom *errPrefixDtoAtom) areEqualErrPrefDtos(
 	errPrefixDto1 *ErrPrefixDto,
 	errPrefixDto2 *ErrPrefixDto) bool {
@@ -199,47 +198,45 @@ func (ePrefixDtoAtom *errPrefixDtoAtom) areEqualErrPrefDtos(
 //
 // Input Parameters
 //
-//  targetErrPrefixDto         *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. This method
-//       WILL CHANGE AND OVERWRITE all values of internal member
-//       variables encapsulated in this object to achieve the
-//       method's objectives.
+//	targetErrPrefixDto         *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. This method
+//	     WILL CHANGE AND OVERWRITE all values of internal member
+//	     variables encapsulated in this object to achieve the
+//	     method's objectives.
 //
-//       This ErrPrefixDto instance will receive all the data
-//       values contained from input parameter
-//       'inComingErrPrefixDto'. When the copy operation is
-//       completed, the data values in 'targetErrPrefixDto' will be
-//       identical to those contained in input parameter,
-//       'inComingErrPrefixDto'.
-//
-//
-//  inComingErrPrefixDto       *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. This method
-//       will NOT change the values of internal member variables
-//       contained in this instance.
-//
-//       All data values in this ErrPrefixDto instance will be
-//       copied to input parameter 'targetErrPrefixDto'.
+//	     This ErrPrefixDto instance will receive all the data
+//	     values contained from input parameter
+//	     'inComingErrPrefixDto'. When the copy operation is
+//	     completed, the data values in 'targetErrPrefixDto' will be
+//	     identical to those contained in input parameter,
+//	     'inComingErrPrefixDto'.
 //
 //
-//  eMsg                       string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Be sure to leave a space at the end of
-//       'eMsg'.
+//	inComingErrPrefixDto       *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this instance.
 //
+//	     All data values in this ErrPrefixDto instance will be
+//	     copied to input parameter 'targetErrPrefixDto'.
+//
+//
+//	eMsg                       string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Be sure to leave a space at the end of
+//	     'eMsg'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  err                 error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'eMsg'.
-//
+//	err                 error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'eMsg'.
 func (ePrefixDtoAtom *errPrefixDtoAtom) copyInErrPrefDto(
 	targetErrPrefixDto *ErrPrefixDto,
 	inComingErrPrefixDto *ErrPrefixDto,
@@ -351,46 +348,43 @@ func (ePrefixDtoAtom *errPrefixDtoAtom) copyInErrPrefDto(
 // input parameter 'ePrefixDto' and returns that data as a new
 // instance ErrPrefixDto.
 //
-//
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefixDto          *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. This method
-//       will NOT change the values of internal member variables
-//       contained in this object.
+//	ePrefixDto          *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this object.
 //
-//       If this ErrPrefixDto instance proves to be invalid, an
-//       error will be returned.
+//	     If this ErrPrefixDto instance proves to be invalid, an
+//	     error will be returned.
 //
 //
-//  eMsg                string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'eMsg'.
-//
+//	eMsg                string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'eMsg'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  newEPrefixDto       ErrPrefixDto
-//     - If this method completes successfully, a deep copy of
-//       input parameter 'ePrefixDto' will be returned in a new
-//       instance of ErrPrefixDto
+//	newEPrefixDto       ErrPrefixDto
+//	   - If this method completes successfully, a deep copy of
+//	     input parameter 'ePrefixDto' will be returned in a new
+//	     instance of ErrPrefixDto
 //
 //
-//  err                 error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'eMsg'. The
-//       'eMsg' text will be prefixed to the beginning of the returned
-//       error message.
-//
+//	err                 error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'eMsg'. The
+//	     'eMsg' text will be prefixed to the beginning of the returned
+//	     error message.
 func (ePrefixDtoAtom *errPrefixDtoAtom) copyOutErrPrefDto(
 	ePrefixDto *ErrPrefixDto,
 	eMsg string) (
@@ -496,42 +490,39 @@ func (ePrefixDtoAtom *errPrefixDtoAtom) copyOutErrPrefDto(
 // All error prefix elements parsed from the 'errPrefix' string
 // will be appended to 'prefixContextCol'.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  errPrefix           string
-//     - This string contains a series of error prefix and error
-//       context strings. Input parameter 'errPrefix' will be
-//       parsed into error prefix and error context components
-//       before being appended to array of ErrorPrefixInfo objects
-//       passed in input parameter, 'prefixContextCol'
+//	errPrefix           string
+//	   - This string contains a series of error prefix and error
+//	     context strings. Input parameter 'errPrefix' will be
+//	     parsed into error prefix and error context components
+//	     before being appended to array of ErrorPrefixInfo objects
+//	     passed in input parameter, 'prefixContextCol'
 //
-//       This string should consist of a series of error prefix
-//       strings. Error prefixes should be delimited by either a
-//       new line character ('\n') or the in-line delimiter string,
-//       " - ".
+//	     This string should consist of a series of error prefix
+//	     strings. Error prefixes should be delimited by either a
+//	     new line character ('\n') or the in-line delimiter string,
+//	     " - ".
 //
-//       If this string contains associated error context strings
-//       as well, they should be delimited with either a new line
-//       delimiter string, "\n :  " or an in-line delimiter string,
-//       " : ".
+//	     If this string contains associated error context strings
+//	     as well, they should be delimited with either a new line
+//	     delimiter string, "\n :  " or an in-line delimiter string,
+//	     " : ".
 //
 //
-//  prefixContextCol    *[]ErrorPrefixInfo
-//     - A pointer to an array of ErrorPrefixInfo objects. The
-//       error prefix and error context data elements parsed from
-//       input parameter, 'errPrefix', will be appended to this
-//       array.
-//
+//	prefixContextCol    *[]ErrorPrefixInfo
+//	   - A pointer to an array of ErrorPrefixInfo objects. The
+//	     error prefix and error context data elements parsed from
+//	     input parameter, 'errPrefix', will be appended to this
+//	     array.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  --- NONE ---
-//
+//	--- NONE ---
 func (ePrefixDtoAtom *errPrefixDtoAtom) getEPrefContextArray(
 	errPrefix string,
 	delimiters ErrPrefixDelimiters,
@@ -644,7 +635,6 @@ func (ePrefixDtoAtom *errPrefixDtoAtom) getEPrefContextArray(
 
 // ptr() - Returns a pointer to a new instance of
 // errPrefixDtoAtom.
-//
 func (ePrefixDtoAtom errPrefixDtoAtom) ptr() *errPrefixDtoAtom {
 
 	if ePrefixDtoAtom.lock == nil {
@@ -660,7 +650,6 @@ func (ePrefixDtoAtom errPrefixDtoAtom) ptr() *errPrefixDtoAtom {
 
 // setFlagsErrorPrefixInfoArray - Sets internal flags in an array
 // of ErrorPrefixInfo objects
-//
 func (ePrefixDtoAtom *errPrefixDtoAtom) setFlagsErrorPrefixInfoArray(
 	prefixContextCol []ErrorPrefixInfo) {
 

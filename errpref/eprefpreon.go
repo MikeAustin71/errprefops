@@ -8,7 +8,6 @@ type errPrefPreon struct {
 
 // ptr() - Returns a pointer to a new instance of
 // errPrefPreon.
-//
 func (ePrefPreon errPrefPreon) ptr() *errPrefPreon {
 
 	if ePrefPreon.lock == nil {
@@ -29,7 +28,6 @@ func (ePrefPreon errPrefPreon) ptr() *errPrefPreon {
 // Length to a value less than this minimum, parent functions will
 // either return an error or reset the value to the default Error
 // Prefix Line Length.
-//
 func (ePrefPreon *errPrefPreon) getMinErrPrefLineLength() uint {
 
 	if ePrefPreon.lock == nil {

@@ -19,55 +19,52 @@ type errPrefixDelimitersElectron struct {
 // All of the data fields in the 'targetDelimiters' instance will
 // be overwritten.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  targetDelimiters           *ErrPrefixDelimiters
-//     - A pointer to an instance of ErrPrefixDelimiters. This
-//       method WILL CHANGE AND OVERWRITE all values of internal
-//       member variables encapsulated in this object to achieve
-//       the method's objectives.
+//	targetDelimiters           *ErrPrefixDelimiters
+//	   - A pointer to an instance of ErrPrefixDelimiters. This
+//	     method WILL CHANGE AND OVERWRITE all values of internal
+//	     member variables encapsulated in this object to achieve
+//	     the method's objectives.
 //
-//       This ErrPrefixDelimiters instance will receive all the
-//       data values contained from input parameter
-//       'incomingDelimiters'. When the copy operation is
-//       completed, the data values in 'targetDelimiters' will be
-//       identical to those contained in input parameter,
-//       'incomingDelimiters'.
-//
-//
-//  incomingDelimiters         *ErrPrefixDelimiters
-//     - A pointer to an instance of ErrPrefixDelimiters. This method
-//       will NOT change the values of internal member variables
-//       contained in this instance.
-//
-//       All data values in this ErrPrefixDelimiters instance will be
-//       copied to input parameter 'targetDelimiters'.
-//
-//       If this ErrPrefixDelimiters instance proves to be invalid, an
-//       error will be returned.
+//	     This ErrPrefixDelimiters instance will receive all the
+//	     data values contained from input parameter
+//	     'incomingDelimiters'. When the copy operation is
+//	     completed, the data values in 'targetDelimiters' will be
+//	     identical to those contained in input parameter,
+//	     'incomingDelimiters'.
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Be sure to leave a space at the end of
-//       'ePrefix'.
+//	incomingDelimiters         *ErrPrefixDelimiters
+//	   - A pointer to an instance of ErrPrefixDelimiters. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this instance.
 //
+//	     All data values in this ErrPrefixDelimiters instance will be
+//	     copied to input parameter 'targetDelimiters'.
+//
+//	     If this ErrPrefixDelimiters instance proves to be invalid, an
+//	     error will be returned.
+//
+//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Be sure to leave a space at the end of
+//	     'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  err                 error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'.
-//
+//	err                 error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'.
 func (ePrefDelimsElectron *errPrefixDelimitersElectron) copyIn(
 	targetDelimiters *ErrPrefixDelimiters,
 	incomingDelimiters *ErrPrefixDelimiters,
@@ -141,45 +138,42 @@ func (ePrefDelimsElectron *errPrefixDelimitersElectron) copyIn(
 // input parameter 'delimiters' and returns that data as a new
 // instance ErrPrefixDelimiters.
 //
-//
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  delimiters          *ErrPrefixDelimiters
-//     - A pointer to an instance of ErrPrefixDelimiters. This method
-//       will NOT change the values of internal member variables
-//       contained in this object.
+//	delimiters          *ErrPrefixDelimiters
+//	   - A pointer to an instance of ErrPrefixDelimiters. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this object.
 //
-//       If this ErrPrefixDelimiters instance proves to be invalid, an
-//       error will be returned.
+//	     If this ErrPrefixDelimiters instance proves to be invalid, an
+//	     error will be returned.
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  ErrPrefixDelimiters
-//     - If this method completes successfully, a deep copy of
-//       input parameter 'delimiters' will be returned.
+//	ErrPrefixDelimiters
+//	   - If this method completes successfully, a deep copy of
+//	     input parameter 'delimiters' will be returned.
 //
 //
-//  error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'. The
-//       'ePrefix' text will be prefixed to the beginning of the returned
-//       error message.
-//
+//	error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'. The
+//	     'ePrefix' text will be prefixed to the beginning of the returned
+//	     error message.
 func (ePrefDelimsElectron *errPrefixDelimitersElectron) copyOut(
 	delimiters *ErrPrefixDelimiters,
 	ePrefix string) (
@@ -253,55 +247,52 @@ func (ePrefDelimsElectron *errPrefixDelimitersElectron) copyOut(
 // ErrPrefixDelimiters and proceeds to determine whether the two
 // instances have equal data values.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  delimitersOne       *ErrPrefixDelimiters
-//     - A pointer to an instance of ErrPrefixDelimiters. The
-//       internal data values encapsulated by this object will be
-//       compared to those contained in input parameter,
-//       'delimitersTwo'. If the data values are equal, a boolean
-//       flag of 'true' will be returned.
+//	delimitersOne       *ErrPrefixDelimiters
+//	   - A pointer to an instance of ErrPrefixDelimiters. The
+//	     internal data values encapsulated by this object will be
+//	     compared to those contained in input parameter,
+//	     'delimitersTwo'. If the data values are equal, a boolean
+//	     flag of 'true' will be returned.
 //
 //
-//  delimitersTwo       *ErrPrefixDelimiters
-//     - A pointer to a second instance of ErrPrefixDelimiters. The
-//       internal data values encapsulated by this object will be
-//       compared to those contained in input parameter,
-//       'delimitersOne'. If the data values are equal, a boolean
-//       flag of 'true' will be returned.
+//	delimitersTwo       *ErrPrefixDelimiters
+//	   - A pointer to a second instance of ErrPrefixDelimiters. The
+//	     internal data values encapsulated by this object will be
+//	     compared to those contained in input parameter,
+//	     'delimitersOne'. If the data values are equal, a boolean
+//	     flag of 'true' will be returned.
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Be sure to leave a space at the end of
-//       'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Be sure to leave a space at the end of
+//	     'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  areEqual            bool
-//     - This method will compare the data values encapsulated by
-//       input parameters, 'delimitersOne' and 'delimitersTwo'. If
-//       the data values are equivalent, this boolean flag will be
-//       set to 'true'.
+//	areEqual            bool
+//	   - This method will compare the data values encapsulated by
+//	     input parameters, 'delimitersOne' and 'delimitersTwo'. If
+//	     the data values are equivalent, this boolean flag will be
+//	     set to 'true'.
 //
-//       If the data values are NOT equivalent, this parameter will
-//       be set to 'false'.
+//	     If the data values are NOT equivalent, this parameter will
+//	     be set to 'false'.
 //
 //
-//  err                 error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'.
-//
+//	err                 error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'.
 func (ePrefDelimsElectron *errPrefixDelimitersElectron) equal(
 	delimitersOne *ErrPrefixDelimiters,
 	delimitersTwo *ErrPrefixDelimiters,
@@ -393,7 +384,6 @@ func (ePrefDelimsElectron *errPrefixDelimitersElectron) equal(
 }
 
 // ptr - Returns a pointer to a new instance of errPrefixDelimitersElectron.
-//
 func (ePrefDelimsElectron errPrefixDelimitersElectron) ptr() *errPrefixDelimitersElectron {
 
 	if ePrefDelimsElectron.lock == nil {

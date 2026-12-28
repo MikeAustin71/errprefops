@@ -19,7 +19,6 @@ type errPrefElectron struct {
 // After this process is completed, the 'cleaned' string along with
 // the length of the newly cleaned string is returned to the
 // calling function.
-//
 func (ePrefElectron *errPrefElectron) cleanErrorPrefixStr(
 	errPref string) (
 	cleanStr string,
@@ -78,7 +77,6 @@ func (ePrefElectron *errPrefElectron) cleanErrorPrefixStr(
 // After this process is completed, the 'cleaned' string along with
 // the length of the newly cleaned string is returned to the
 // calling function.
-//
 func (ePrefElectron *errPrefElectron) cleanErrorContextStr(
 	errContext string) (
 	cleanStr string,
@@ -128,34 +126,31 @@ func (ePrefElectron *errPrefElectron) cleanErrorContextStr(
 // four delimiter strings used to parse error prefix and error
 // context strings.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  --- NONE ---
-//
+//	--- NONE ---
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  delimiters                 ErrPrefixDelimiters
-//     - A structure containing delimiter strings used to terminate
-//       error prefix and error context lines of text.
+//	delimiters                 ErrPrefixDelimiters
+//	   - A structure containing delimiter strings used to terminate
+//	     error prefix and error context lines of text.
 //
-//       type ErrPrefixDelimiters struct {
-//         inLinePrefixDelimiter      string
-//         lenInLinePrefixDelimiter   uint
-//         newLinePrefixDelimiter     string
-//         lenNewLinePrefixDelimiter  uint
-//         inLineContextDelimiter     string
-//         lenInLineContextDelimiter  uint
-//         newLineContextDelimiter    string
-//         lenNewLineContextDelimiter uint
-//         maxErrStringLength         uint
-//       }
-//
+//	     type ErrPrefixDelimiters struct {
+//	       inLinePrefixDelimiter      string
+//	       lenInLinePrefixDelimiter   uint
+//	       newLinePrefixDelimiter     string
+//	       lenNewLinePrefixDelimiter  uint
+//	       inLineContextDelimiter     string
+//	       lenInLineContextDelimiter  uint
+//	       newLineContextDelimiter    string
+//	       lenNewLineContextDelimiter uint
+//	       maxErrStringLength         uint
+//	     }
 func (ePrefElectron *errPrefElectron) getDelimiters() (
 	delimiters ErrPrefixDelimiters) {
 
@@ -180,7 +175,6 @@ func (ePrefElectron *errPrefElectron) getDelimiters() (
 
 // ptr() - Returns a pointer to a new instance of
 // errPrefElectron.
-//
 func (ePrefElectron errPrefElectron) ptr() *errPrefElectron {
 
 	if ePrefElectron.lock == nil {

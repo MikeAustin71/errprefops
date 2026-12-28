@@ -30,73 +30,69 @@ type errPrefQuark struct {
 // spaces are converted to "[SPACE]" in the returned string.
 //
 // Reference:
-//    https://www.juniper.net/documentation/en_US/idp5.1/topics/reference/general/intrusion-detection-prevention-custom-attack-object-extended-ascii.html
 //
+//	https://www.juniper.net/documentation/en_US/idp5.1/topics/reference/general/intrusion-detection-prevention-custom-attack-object-extended-ascii.html
 //
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  nonPrintableChars   []rune
-//     - An array of runes containing non-printable characters.
-//       The non-printable characters will be converted to
-//       printable characters.
+//	nonPrintableChars   []rune
+//	   - An array of runes containing non-printable characters.
+//	     The non-printable characters will be converted to
+//	     printable characters.
 //
-//  convertSpace        bool
-//     - Space or white space characters (0x20) are by default
-//       translated as " ". However, if this parameter is set to
-//       'true', space characters will be converted to "[SPACE]".
+//	convertSpace        bool
+//	   - Space or white space characters (0x20) are by default
+//	     translated as " ". However, if this parameter is set to
+//	     'true', space characters will be converted to "[SPACE]".
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'. This parameter is optional.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'. This parameter is optional.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  printableChars      string
-//     - This returned string is identical to input parameter
-//       'nonPrintableChars' with the exception that non-printable
-//       characters are translated into printable characters.
+//	printableChars      string
+//	   - This returned string is identical to input parameter
+//	     'nonPrintableChars' with the exception that non-printable
+//	     characters are translated into printable characters.
 //
 //
-//  err                 error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'. If errors are encountered during
-//       processing, the returned error Type will encapsulate an error
-//       message. Note that this error message will incorporate the
-//       method chain and text passed by input parameter, 'ePrefix'.
-//       The 'ePrefix' text will be prefixed to the beginning of the
-//       error message.
-//
+//	err                 error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'. If errors are encountered during
+//	     processing, the returned error Type will encapsulate an error
+//	     message. Note that this error message will incorporate the
+//	     method chain and text passed by input parameter, 'ePrefix'.
+//	     The 'ePrefix' text will be prefixed to the beginning of the
+//	     error message.
 //
 // ------------------------------------------------------------------------
 //
 // Example Usage
 //
-//  testStr := "Hello world!\n"
-//  testRunes := []rune(testStr)
-//  ePrefix := "theCallingFunction()"
+//	testStr := "Hello world!\n"
+//	testRunes := []rune(testStr)
+//	ePrefix := "theCallingFunction()"
 //
-//  ePrefQuark := errPrefQuark{}
+//	ePrefQuark := errPrefQuark{}
 //
-//  actualStr :=
-//    ePrefQuark.
-//      convertNonPrintableChars(
-//           testRunes,
-//           true,
-//           ePrefix)
+//	actualStr :=
+//	  ePrefQuark.
+//	    convertNonPrintableChars(
+//	         testRunes,
+//	         true,
+//	         ePrefix)
 //
-//  ----------------------------------------------------
-//  'actualStr' is now equal to:
-//     "Hello[SPACE]world!\\n"
-//
-//
+//	----------------------------------------------------
+//	'actualStr' is now equal to:
+//	   "Hello[SPACE]world!\\n"
 func (ePrefQuark *errPrefQuark) convertNonPrintableChars(
 	nonPrintableChars []rune,
 	convertSpace bool,
@@ -197,68 +193,64 @@ func (ePrefQuark *errPrefQuark) convertNonPrintableChars(
 // converted into their native, non-printable state: '\n', '\t' or
 // 0x06 (Acknowledge).
 //
-//
 // Reference:
-//    https://www.juniper.net/documentation/en_US/idp5.1/topics/reference/general/intrusion-detection-prevention-custom-attack-object-extended-ascii.html
 //
+//	https://www.juniper.net/documentation/en_US/idp5.1/topics/reference/general/intrusion-detection-prevention-custom-attack-object-extended-ascii.html
 //
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  printableChars      string
-//     - A string which may contain non-printable characters converted
-//       to their printable equivalents. These printable characters will
-//       be converted back to their native, non-printable values.
+//	printableChars      string
+//	   - A string which may contain non-printable characters converted
+//	     to their printable equivalents. These printable characters will
+//	     be converted back to their native, non-printable values.
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'. This parameter is optional.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'. This parameter is optional.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  nonPrintableChars   []rune
-//     - An array of runes containing non-printable characters.
-//       The non-printable characters were be converted from the
-//       printable characters contained in input parameter
-//       'printableChars'.
+//	nonPrintableChars   []rune
+//	   - An array of runes containing non-printable characters.
+//	     The non-printable characters were be converted from the
+//	     printable characters contained in input parameter
+//	     'printableChars'.
 //
 //
-//  err                 error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'. If errors are encountered during
-//       processing, the returned error Type will encapsulate an error
-//       message. Note that this error message will incorporate the
-//       method chain and text passed by input parameter, 'ePrefix'.
-//       The 'ePrefix' text will be prefixed to the beginning of the
-//       error message.
-//
+//	err                 error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'. If errors are encountered during
+//	     processing, the returned error Type will encapsulate an error
+//	     message. Note that this error message will incorporate the
+//	     method chain and text passed by input parameter, 'ePrefix'.
+//	     The 'ePrefix' text will be prefixed to the beginning of the
+//	     error message.
 //
 // ------------------------------------------------------------------------
 //
 // Example Usage
 //
-//  testStr := "Hello[SPACE]world!\\n"
-//  ePrefix := "theCallingFunction()"
+//	testStr := "Hello[SPACE]world!\\n"
+//	ePrefix := "theCallingFunction()"
 //
-//  ePrefQuark := errPrefQuark{}
+//	ePrefQuark := errPrefQuark{}
 //
-//  actualRuneArray :=
-//    ePrefQuark.
-//      convertPrintableChars(
-//           testStr,
-//           ePrefix)
+//	actualRuneArray :=
+//	  ePrefQuark.
+//	    convertPrintableChars(
+//	         testStr,
+//	         ePrefix)
 //
-//  ----------------------------------------------------
-//  'actualRuneArray' is now equal to:
-//     "Hello world!\n"
-//
+//	----------------------------------------------------
+//	'actualRuneArray' is now equal to:
+//	   "Hello world!\n"
 func (ePrefQuark *errPrefQuark) convertPrintableChars(
 	printableChars string,
 	ePrefix string) (
@@ -355,23 +347,20 @@ func (ePrefQuark *errPrefQuark) convertPrintableChars(
 // maximum number of characters allowed in an error prefix text
 // display line.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  --- NONE ---
-//
+//	--- NONE ---
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  int
-//     - This method will return an unsigned integer value
-//       specifying the maximum number of characters allowed
-//       in an error prefix text display line.
-//
+//	int
+//	   - This method will return an unsigned integer value
+//	     specifying the maximum number of characters allowed
+//	     in an error prefix text display line.
 func (ePrefQuark *errPrefQuark) getErrPrefDisplayLineLength() uint {
 
 	if ePrefQuark.lock == nil {
@@ -413,7 +402,6 @@ func (ePrefQuark *errPrefQuark) getErrPrefDisplayLineLength() uint {
 // getMasterErrPrefDisplayLineLength - Always returns the master
 // error prefix display line length. The default maximum length
 // for error prefix display lines is currently 40-characters.
-//
 func (ePrefQuark *errPrefQuark) getMasterErrPrefDisplayLineLength() uint {
 
 	if ePrefQuark.lock == nil {
@@ -437,7 +425,6 @@ func (ePrefQuark *errPrefQuark) getMasterErrPrefDisplayLineLength() uint {
 
 // isEmptyOrWhiteSpace - Analyzes the incoming string and returns
 // 'true' if the strings is empty or consists of all white space.
-//
 func (ePrefQuark *errPrefQuark) isEmptyOrWhiteSpace(
 	targetStr string) bool {
 
@@ -462,7 +449,6 @@ func (ePrefQuark *errPrefQuark) isEmptyOrWhiteSpace(
 
 // ptr() - Returns a pointer to a new instance of
 // errPrefQuark.
-//
 func (ePrefQuark errPrefQuark) ptr() *errPrefQuark {
 
 	if ePrefQuark.lock == nil {
@@ -511,28 +497,24 @@ func (ePrefQuark *errPrefQuark) resetErrPrefDisplayLineLengthToDefault() {
 // all instances of the 'ErrPref' type unless or until this limit
 // is reset to another value by calling this method.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  maxErrPrefixTextLineLength      uint
-//     - This unsigned integer value will be used to set the
-//       maximum number of characters allowed in a text display
-//       line for error prefix information.
+//	maxErrPrefixTextLineLength      uint
+//	   - This unsigned integer value will be used to set the
+//	     maximum number of characters allowed in a text display
+//	     line for error prefix information.
 //
-//       If 'maxErrPrefixTextLineLength' is set to a value less
-//       than the minimum Error Prefix Line Length, this method
-//       will take no action and return.
-//
+//	     If 'maxErrPrefixTextLineLength' is set to a value less
+//	     than the minimum Error Prefix Line Length, this method
+//	     will take no action and return.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  --- NONE ---
-//
-//
+//	--- NONE ---
 func (ePrefQuark *errPrefQuark) setErrPrefDisplayLineLength(
 	maxErrPrefixStringLength uint) {
 

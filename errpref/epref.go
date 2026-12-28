@@ -33,39 +33,37 @@ import (
 // If you prefer that error prefix strings be terminated with a new
 // line character, you have two options:
 //
-//   1. Add the terminating new line character in your code.
+//  1. Add the terminating new line character in your code.
 //
-//                   OR
+//     OR
 //
-//   2. Use the Error Prefix Data Transfer Object type
-//      'ErrPrefixDto'.
+//  2. Use the Error Prefix Data Transfer Object type
+//     'ErrPrefixDto'.
 //
 // ------------------------------------------------------------------------
 //
 // Recommended Usage Examples
 //
-//  ePrefix = ErrPref{}.EPrefCtx(
-//    ePrefix,
-//    "Tx7.TrySomethingNew()",
-//     "")
+//	ePrefix = ErrPref{}.EPrefCtx(
+//	  ePrefix,
+//	  "Tx7.TrySomethingNew()",
+//	   "")
 //
-//  ePrefix = ErrPref{}.EPref(
-//     ePrefix,
-//     "Tx14.SomeFabulousAndComplexStuff()")
+//	ePrefix = ErrPref{}.EPref(
+//	   ePrefix,
+//	   "Tx14.SomeFabulousAndComplexStuff()")
 //
-//      actualStr := ErrPref{}.SetCtxt(
-//       initialStr,
-//        "A!=B")
+//	    actualStr := ErrPref{}.SetCtxt(
+//	     initialStr,
+//	      "A!=B")
 //
-//  Example Error Prefix String with Context information.
+//	Example Error Prefix String with Context information.
 //
-//       "Tx1.AVeryVeryLongMethodNameCalledSomething()\\n" +
-//       " :  A->B\\n" +
-//       "Tx2.SomethingElse() : A==B\\n" +
-//       "Tx3.DoSomething() : A==10\\n" +
-//       "Tx4() : A/10==4 - Tx5() : A!=B"
-//
-//
+//	     "Tx1.AVeryVeryLongMethodNameCalledSomething()\\n" +
+//	     " :  A->B\\n" +
+//	     "Tx2.SomethingElse() : A==B\\n" +
+//	     "Tx3.DoSomething() : A==10\\n" +
+//	     "Tx4() : A/10==4 - Tx5() : A!=B"
 type ErrPref struct {
 	maxErrPrefixTextLineLength uint
 	lock                       *sync.Mutex
@@ -86,59 +84,55 @@ type ErrPref struct {
 // spaces are converted to "[SPACE]" in the returned string.
 //
 // Reference:
-//    https://www.juniper.net/documentation/en_US/idp5.1/topics/reference/general/intrusion-detection-prevention-custom-attack-object-extended-ascii.html
+//
+//	https://www.juniper.net/documentation/en_US/idp5.1/topics/reference/general/intrusion-detection-prevention-custom-attack-object-extended-ascii.html
 //
 // This method is useful for verifying error prefix strings which
 // are routinely populated with non-printable characters.
-//
 //
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  nonPrintableChars   []rune
-//     - An array of runes containing non-printable characters.
-//       The non-printable characters will be converted to
-//       printable characters.
+//	nonPrintableChars   []rune
+//	   - An array of runes containing non-printable characters.
+//	     The non-printable characters will be converted to
+//	     printable characters.
 //
-//  convertSpace        bool
-//     - Space or white space characters (0x20) are by default
-//       translated as " ". However, if this parameter is set to
-//       'true', space characters will be converted to "[SPACE]".
-//
+//	convertSpace        bool
+//	   - Space or white space characters (0x20) are by default
+//	     translated as " ". However, if this parameter is set to
+//	     'true', space characters will be converted to "[SPACE]".
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  printableChars      string
-//     - This returned string is identical to input parameter
-//       'nonPrintableChars' with the exception that non-printable
-//       characters are translated into printable characters.
-//
+//	printableChars      string
+//	   - This returned string is identical to input parameter
+//	     'nonPrintableChars' with the exception that non-printable
+//	     characters are translated into printable characters.
 //
 // ------------------------------------------------------------------------
 //
 // Example Usage
 //
-//  testStr := "Hello world!\n"
-//  testRunes := []rune(testStr)
-//  ePrefix := "theCallingFunction()"
+//	testStr := "Hello world!\n"
+//	testRunes := []rune(testStr)
+//	ePrefix := "theCallingFunction()"
 //
-//  ePrefQuark := errPrefQuark{}
+//	ePrefQuark := errPrefQuark{}
 //
-//  actualStr :=
-//    ePrefQuark.
-//      convertNonPrintableChars(
-//           testRunes,
-//           true,
-//           ePrefix)
+//	actualStr :=
+//	  ePrefQuark.
+//	    convertNonPrintableChars(
+//	         testRunes,
+//	         true,
+//	         ePrefix)
 //
-//  ----------------------------------------------------
-//  'actualStr' is now equal to:
-//     "Hello[SPACE]world!\\n"
-//
-//
+//	----------------------------------------------------
+//	'actualStr' is now equal to:
+//	   "Hello[SPACE]world!\\n"
 func (ePref ErrPref) ConvertNonPrintableChars(
 	nonPrintableChars []rune,
 	convertSpace bool) (
@@ -172,68 +166,64 @@ func (ePref ErrPref) ConvertNonPrintableChars(
 // converted into their native, non-printable state: '\n', '\t' or
 // 0x06 (Acknowledge).
 //
-//
 // Reference:
-//    https://www.juniper.net/documentation/en_US/idp5.1/topics/reference/general/intrusion-detection-prevention-custom-attack-object-extended-ascii.html
 //
+//	https://www.juniper.net/documentation/en_US/idp5.1/topics/reference/general/intrusion-detection-prevention-custom-attack-object-extended-ascii.html
 //
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  printableChars      string
-//     - A string which may contain non-printable characters converted
-//       to their printable equivalents. These printable characters will
-//       be converted back to their native, non-printable values.
+//	printableChars      string
+//	   - A string which may contain non-printable characters converted
+//	     to their printable equivalents. These printable characters will
+//	     be converted back to their native, non-printable values.
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'. This parameter is optional.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'. This parameter is optional.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  nonPrintableChars   []rune
-//     - An array of runes containing non-printable characters.
-//       The non-printable characters were be converted from the
-//       printable characters contained in input parameter
-//       'printableChars'.
+//	nonPrintableChars   []rune
+//	   - An array of runes containing non-printable characters.
+//	     The non-printable characters were be converted from the
+//	     printable characters contained in input parameter
+//	     'printableChars'.
 //
 //
-//  err                 error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'. If errors are encountered during
-//       processing, the returned error Type will encapsulate an error
-//       message. Note that this error message will incorporate the
-//       method chain and text passed by input parameter, 'ePrefix'.
-//       The 'ePrefix' text will be prefixed to the beginning of the
-//       error message.
-//
+//	err                 error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'. If errors are encountered during
+//	     processing, the returned error Type will encapsulate an error
+//	     message. Note that this error message will incorporate the
+//	     method chain and text passed by input parameter, 'ePrefix'.
+//	     The 'ePrefix' text will be prefixed to the beginning of the
+//	     error message.
 //
 // ------------------------------------------------------------------------
 //
 // Example Usage
 //
-//  testStr := "Hello[SPACE]world!\\n"
-//  ePrefix := "theCallingFunction()"
+//	testStr := "Hello[SPACE]world!\\n"
+//	ePrefix := "theCallingFunction()"
 //
-//  ePrefQuark := errPrefQuark{}
+//	ePrefQuark := errPrefQuark{}
 //
-//  actualRuneArray :=
-//    ePrefQuark.
-//      convertPrintableChars(
-//           testStr,
-//           ePrefix)
+//	actualRuneArray :=
+//	  ePrefQuark.
+//	    convertPrintableChars(
+//	         testStr,
+//	         ePrefix)
 //
-//  ----------------------------------------------------
-//  'actualRuneArray' is now equal to:
-//     "Hello world!\n"
-//
+//	----------------------------------------------------
+//	'actualRuneArray' is now equal to:
+//	   "Hello world!\n"
 func (ePref ErrPref) ConvertPrintableChars(
 	printableChars string,
 	ePrefix string) (
@@ -282,33 +272,30 @@ func (ePref ErrPref) ConvertPrintableChars(
 //
 // The system default string delimiters are listed as follows:
 //
-//    New Line Error Prefix Delimiter = "\n"
-//    In-Line Error Prefix Delimiter  = " - "
-//    New Line Error Context Delimiter = "\n :  "
-//    In-Line Error Context Delimiter = " : "
-//
+//	New Line Error Prefix Delimiter = "\n"
+//	In-Line Error Prefix Delimiter  = " - "
+//	New Line Error Context Delimiter = "\n :  "
+//	In-Line Error Context Delimiter = " : "
 //
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  errPref             string
-//     - This string holds a series of error prefix and error
-//       context text elements. Each element must be separated by
-//       either a new line character '\n' or the string " - ". This
-//       will format these elements and return them in a properly
-//       configured error prefix string for text presentation.
-//
+//	errPref             string
+//	   - This string holds a series of error prefix and error
+//	     context text elements. Each element must be separated by
+//	     either a new line character '\n' or the string " - ". This
+//	     will format these elements and return them in a properly
+//	     configured error prefix string for text presentation.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  string
-//     - A string containing properly formatted error prefix and
-//       error context pairs configured for configuration in an
-//       error message.
-//
+//	string
+//	   - A string containing properly formatted error prefix and
+//	     error context pairs configured for configuration in an
+//	     error message.
 func (ePref ErrPref) FmtStr(
 	errPref string) string {
 
@@ -340,11 +327,10 @@ func (ePref ErrPref) FmtStr(
 //
 // The system default string delimiters are listed as follows:
 //
-//    New Line Error Prefix Delimiter = "\n"
-//    In-Line Error Prefix Delimiter  = " - "
-//    New Line Error Context Delimiter = "\n :  "
-//    In-Line Error Context Delimiter = " : "
-//
+//	New Line Error Prefix Delimiter = "\n"
+//	In-Line Error Prefix Delimiter  = " - "
+//	New Line Error Context Delimiter = "\n :  "
+//	In-Line Error Context Delimiter = " : "
 func (ePref ErrPref) GetDelimiters() ErrPrefixDelimiters {
 
 	if ePref.lock == nil {
@@ -370,11 +356,10 @@ func (ePref ErrPref) GetDelimiters() ErrPrefixDelimiters {
 //
 // The system default string delimiters are listed as follows:
 //
-//    New Line Error Prefix Delimiter = "\n"
-//    In-Line Error Prefix Delimiter  = " - "
-//    New Line Error Context Delimiter = "\n :  "
-//    In-Line Error Context Delimiter = " : "
-//
+//	New Line Error Prefix Delimiter = "\n"
+//	In-Line Error Prefix Delimiter  = " - "
+//	New Line Error Context Delimiter = "\n :  "
+//	In-Line Error Context Delimiter = " : "
 func (ePref ErrPref) GetLastEPref(
 	oldErrPrefix string) string {
 
@@ -403,25 +388,23 @@ func (ePref ErrPref) GetLastEPref(
 // display.
 //
 // To change or reset this maximum limit value, see method:
-//     ErrPref.SetMaxErrPrefTextLineLength().
 //
+//	ErrPref.SetMaxErrPrefTextLineLength().
 //
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  --- NONE ---
-//
+//	--- NONE ---
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  maxErrPrefixStringLength      uint
-//     - This method will return an unsigned integer value
-//       specifying the maximum number of characters allowed
-//       in an error prefix text display line.
-//
+//	maxErrPrefixStringLength      uint
+//	   - This method will return an unsigned integer value
+//	     specifying the maximum number of characters allowed
+//	     in an error prefix text display line.
 func (ePref ErrPref) GetMaxErrPrefTextLineLength() (
 	maxErrPrefixStringLength uint) {
 
@@ -465,65 +448,61 @@ func (ePref ErrPref) GetMaxErrPrefTextLineLength() (
 // terminated with a new line character ('\n'), you have two
 // options:
 //
-//   1. Add the terminating new line character in your code.
+//  1. Add the terminating new line character in your code.
 //
-//                   OR
+//     OR
 //
-//   2. Use the Error Prefix Data Transfer Object type
-//      'ErrPrefixDto'.
-//
+//  2. Use the Error Prefix Data Transfer Object type
+//     'ErrPrefixDto'.
 //
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  oldErrPref          string
-//     - This includes the previous or preexisting error prefix
-//       string. This string will be parsed into error prefix
-//       and error context components before being converted into
-//       a single, formatted string containing error prefix and
-//       error context information.
+//	oldErrPref          string
+//	   - This includes the previous or preexisting error prefix
+//	     string. This string will be parsed into error prefix
+//	     and error context components before being converted into
+//	     a single, formatted string containing error prefix and
+//	     error context information.
 //
-//       This string should consist of a series of error prefix
-//       strings. Error prefixes should be delimited using system
-//       default string delimiters.
+//	     This string should consist of a series of error prefix
+//	     strings. Error prefixes should be delimited using system
+//	     default string delimiters.
 //
-//       The system default string delimiters for error prefix
-//       elements are listed as follows:
-//          New Line Error Prefix Delimiter = "\n"
-//          In-Line Error Prefix Delimiter  = " - "
+//	     The system default string delimiters for error prefix
+//	     elements are listed as follows:
+//	        New Line Error Prefix Delimiter = "\n"
+//	        In-Line Error Prefix Delimiter  = " - "
 //
-//       If this string contains associated error context strings
-//       as well, they should be delimited using the same system
-//       default string delimiters for error context elements:
-//          New Line Error Context Delimiter = "\n :  "
-//          In-Line Error Context Delimiter = " : "
+//	     If this string contains associated error context strings
+//	     as well, they should be delimited using the same system
+//	     default string delimiters for error context elements:
+//	        New Line Error Context Delimiter = "\n :  "
+//	        In-Line Error Context Delimiter = " : "
 //
 //
-//  newErrPref          string
-//     - The new error prefix represents typically identifies
-//       the function or method which is currently executing. This
-//       information is used to document source code execution flow
-//       in error messages.
+//	newErrPref          string
+//	   - The new error prefix represents typically identifies
+//	     the function or method which is currently executing. This
+//	     information is used to document source code execution flow
+//	     in error messages.
 //
-//       If 'newErrPref' equates to an empty string, this method will
-//       return the formatted version of 'oldErrPref' and no new error
-//       prefix information will be added.
-//
+//	     If 'newErrPref' equates to an empty string, this method will
+//	     return the formatted version of 'oldErrPref' and no new error
+//	     prefix information will be added.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  string
-//     - This method will return the consolidated error prefix text.
+//	string
+//	   - This method will return the consolidated error prefix text.
 //
-//       The error prefix text is designed to be configured at the
-//       beginning of error messages and is most often used to
-//       document the thread of code execution by listing the calling
-//       sequence for specific functions and methods.
-//
-//
+//	     The error prefix text is designed to be configured at the
+//	     beginning of error messages and is most often used to
+//	     document the thread of code execution by listing the calling
+//	     sequence for specific functions and methods.
 func (ePref ErrPref) EPref(
 	oldErrPref string,
 	newErrPref string) string {
@@ -579,81 +558,75 @@ func (ePref ErrPref) EPref(
 // terminated with a new line character ('\n'), you have two
 // options:
 //
-//   1. Add the terminating new line character in your code.
+//  1. Add the terminating new line character in your code.
 //
-//                   OR
+//     OR
 //
-//   2. Use the Error Prefix Data Transfer Object type
-//      'ErrPrefixDto'.
-//
+//  2. Use the Error Prefix Data Transfer Object type
+//     'ErrPrefixDto'.
 //
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  oldErrPref          string
-//     - This includes the previous or preexisting error prefix
-//       string. This string will be parsed into error prefix
-//       and error context components before being converted into
-//       a single, formatted string containing error prefix and
-//       error context information.
+//	oldErrPref          string
+//	   - This includes the previous or preexisting error prefix
+//	     string. This string will be parsed into error prefix
+//	     and error context components before being converted into
+//	     a single, formatted string containing error prefix and
+//	     error context information.
 //
 //
-//       This string should consist of a series of error prefix
-//       strings. Error prefixes should be delimited using system
-//       default string delimiters.
+//	     This string should consist of a series of error prefix
+//	     strings. Error prefixes should be delimited using system
+//	     default string delimiters.
 //
-//       The system default string delimiters for error prefix
-//       elements are listed as follows:
-//          New Line Error Prefix Delimiter = "\n"
-//          In-Line Error Prefix Delimiter  = " - "
+//	     The system default string delimiters for error prefix
+//	     elements are listed as follows:
+//	        New Line Error Prefix Delimiter = "\n"
+//	        In-Line Error Prefix Delimiter  = " - "
 //
-//       If this string contains associated error context strings
-//       as well, they should be delimited using the same system
-//       default string delimiters for error context elements:
-//          New Line Error Context Delimiter = "\n :  "
-//          In-Line Error Context Delimiter = " : "
-//
-//
-//  newErrPref          string
-//     - The new error prefix represents the error prefix string
-//       associated with the function or method which is currently
-//       executing. This parameter is optional and will accept an
-//       empty string, but there isn't much point in calling this
-//       method without a substantive value for 'newErrPref'.
+//	     If this string contains associated error context strings
+//	     as well, they should be delimited using the same system
+//	     default string delimiters for error context elements:
+//	        New Line Error Context Delimiter = "\n :  "
+//	        In-Line Error Context Delimiter = " : "
 //
 //
-//  newContext          string
-//     - This is the error context information associated with the
-//       new error prefix ('newErrPref'). This parameter is
-//       optional and will accept an empty string.
+//	newErrPref          string
+//	   - The new error prefix represents the error prefix string
+//	     associated with the function or method which is currently
+//	     executing. This parameter is optional and will accept an
+//	     empty string, but there isn't much point in calling this
+//	     method without a substantive value for 'newErrPref'.
 //
+//
+//	newContext          string
+//	   - This is the error context information associated with the
+//	     new error prefix ('newErrPref'). This parameter is
+//	     optional and will accept an empty string.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  string
-//     - This method will return the consolidated error prefix text.
+//	string
+//	   - This method will return the consolidated error prefix text.
 //
-//       The error prefix text is designed to be configured at the
-//       beginning of error messages and is most often used to
-//       document the thread of code execution by listing the calling
-//       sequence for specific functions and methods.
-//
-//
+//	     The error prefix text is designed to be configured at the
+//	     beginning of error messages and is most often used to
+//	     document the thread of code execution by listing the calling
+//	     sequence for specific functions and methods.
 //
 // -----------------------------------------------------------------
 //
 // Usage Examples
 //
-//  errorPrefix = ErrPref{}.EPrefCtx(
-//                           oldErrPref, // Assuming this is the old
-//                                        // error prefix
-//                           newErrPref,
-//                           newContext)
-//
-//
+//	errorPrefix = ErrPref{}.EPrefCtx(
+//	                         oldErrPref, // Assuming this is the old
+//	                                      // error prefix
+//	                         newErrPref,
+//	                         newContext)
 func (ePref ErrPref) EPrefCtx(
 	oldErrPref string,
 	newErrPref string,
@@ -710,65 +683,59 @@ func (ePref ErrPref) EPrefCtx(
 // terminated with a new line character ('\n'), you have two
 // options:
 //
-//   1. Add the terminating new line character in your code.
+//  1. Add the terminating new line character in your code.
 //
-//                   OR
+//     OR
 //
-//   2. Use the Error Prefix Data Transfer Object type
-//      'ErrPrefixDto'.
-//
+//  2. Use the Error Prefix Data Transfer Object type
+//     'ErrPrefixDto'.
 //
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  oldErrPref          string
-//     - This includes the previous or preexisting error prefix
-//       string. This string will be parsed into error prefix
-//       and error context components before being converted into
-//       a single, formatted string containing error prefix and
-//       error context information.
+//	oldErrPref          string
+//	   - This includes the previous or preexisting error prefix
+//	     string. This string will be parsed into error prefix
+//	     and error context components before being converted into
+//	     a single, formatted string containing error prefix and
+//	     error context information.
 //
-//       This string should consist of a series of error prefix
-//       strings. Error prefixes should be delimited using system
-//       default string delimiters.
+//	     This string should consist of a series of error prefix
+//	     strings. Error prefixes should be delimited using system
+//	     default string delimiters.
 //
-//       The system default string delimiters for error prefix
-//       elements are listed as follows:
-//          New Line Error Prefix Delimiter = "\n"
-//          In-Line Error Prefix Delimiter  = " - "
+//	     The system default string delimiters for error prefix
+//	     elements are listed as follows:
+//	        New Line Error Prefix Delimiter = "\n"
+//	        In-Line Error Prefix Delimiter  = " - "
 //
-//       If this string contains associated error context strings
-//       as well, they should be delimited using the same system
-//       default string delimiters for error context elements:
-//          New Line Error Context Delimiter = "\n :  "
-//          In-Line Error Context Delimiter = " : "
-//
+//	     If this string contains associated error context strings
+//	     as well, they should be delimited using the same system
+//	     default string delimiters for error context elements:
+//	        New Line Error Context Delimiter = "\n :  "
+//	        In-Line Error Context Delimiter = " : "
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  string
-//     - This method will return the consolidated error prefix text.
+//	string
+//	   - This method will return the consolidated error prefix text.
 //
-//       The error prefix text is designed to be configured at the
-//       beginning of error messages and is most often used to
-//       document the thread of code execution by listing the calling
-//       sequence for specific functions and methods.
-//
-//
+//	     The error prefix text is designed to be configured at the
+//	     beginning of error messages and is most often used to
+//	     document the thread of code execution by listing the calling
+//	     sequence for specific functions and methods.
 //
 // -----------------------------------------------------------------
 //
 // Usage Examples
 //
-//  errorPrefix = ErrPref{}.EPrefOld(
-//                           oldErrPref) // Assuming this is the old
-//                                       // or preexisting error
-//                                       // prefix
-//
-//
+//	errorPrefix = ErrPref{}.EPrefOld(
+//	                         oldErrPref) // Assuming this is the old
+//	                                     // or preexisting error
+//	                                     // prefix
 func (ePref ErrPref) EPrefOld(
 	oldErrPref string) string {
 
@@ -820,63 +787,60 @@ func (ePref ErrPref) EPrefOld(
 // terminated with a new line character ('\n'), you have two
 // options:
 //
-//   1. Add the terminating new line character in your code.
+//  1. Add the terminating new line character in your code.
 //
-//                   OR
+//     OR
 //
-//   2. Use the Error Prefix Data Transfer Object type
-//      'ErrPrefixDto'.
-//
+//  2. Use the Error Prefix Data Transfer Object type
+//     'ErrPrefixDto'.
 //
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  oldErrPref          string
-//     - This includes the previous or preexisting error prefix
-//       string. This string will be parsed into error prefix
-//       and error context components before being converted into
-//       a single, formatted string containing error prefix and
-//       error context information.
+//	oldErrPref          string
+//	   - This includes the previous or preexisting error prefix
+//	     string. This string will be parsed into error prefix
+//	     and error context components before being converted into
+//	     a single, formatted string containing error prefix and
+//	     error context information.
 //
-//       This string should consist of a series of error prefix
-//       strings. Error prefixes should be delimited using system
-//       default string delimiters.
+//	     This string should consist of a series of error prefix
+//	     strings. Error prefixes should be delimited using system
+//	     default string delimiters.
 //
-//       The system default string delimiters for error prefix
-//       elements are listed as follows:
-//          New Line Error Prefix Delimiter = "\n"
-//          In-Line Error Prefix Delimiter  = " - "
+//	     The system default string delimiters for error prefix
+//	     elements are listed as follows:
+//	        New Line Error Prefix Delimiter = "\n"
+//	        In-Line Error Prefix Delimiter  = " - "
 //
-//       If this string contains associated error context strings
-//       as well, they should be delimited using the same system
-//       default string delimiters for error context elements:
-//          New Line Error Context Delimiter = "\n :  "
-//          In-Line Error Context Delimiter = " : "
+//	     If this string contains associated error context strings
+//	     as well, they should be delimited using the same system
+//	     default string delimiters for error context elements:
+//	        New Line Error Context Delimiter = "\n :  "
+//	        In-Line Error Context Delimiter = " : "
 //
 //
-//  newErrContext       string
-//     - This string holds the new error context information. If
-//       the last error prefix in 'oldErrPref' already has an
-//       associated error context, that context will be deleted and
-//       replaced by 'newErrContext'. If, however, the last error
-//       prefix in 'oldErrPref' does NOT have an associated error
-//       context, this 'newErrContext' string will be added and
-//       associated with the last error prefix in 'oldErrPref'.
-//
+//	newErrContext       string
+//	   - This string holds the new error context information. If
+//	     the last error prefix in 'oldErrPref' already has an
+//	     associated error context, that context will be deleted and
+//	     replaced by 'newErrContext'. If, however, the last error
+//	     prefix in 'oldErrPref' does NOT have an associated error
+//	     context, this 'newErrContext' string will be added and
+//	     associated with the last error prefix in 'oldErrPref'.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  string
-//     - This method will return the consolidated error prefix text.
+//	string
+//	   - This method will return the consolidated error prefix text.
 //
-//       The error prefix text is designed to be configured at the
-//       beginning of error messages and is most often used to
-//       document the thread of code execution by listing the calling
-//       sequence for specific functions and methods.
-//
+//	     The error prefix text is designed to be configured at the
+//	     beginning of error messages and is most often used to
+//	     document the thread of code execution by listing the calling
+//	     sequence for specific functions and methods.
 func (ePref ErrPref) SetCtxt(
 	oldErrPref string,
 	newErrContext string) string {
@@ -922,27 +886,23 @@ func (ePref ErrPref) SetCtxt(
 // only for this ErrPref instance, but will also control all that
 // limit for all other instances of ErrPref created in this session.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  maxErrPrefixTextLineLength      uint
-//     - This unsigned integer value will be used to set the
-//       maximum number of characters allowed in a text display
-//       line for error prefix information.
+//	maxErrPrefixTextLineLength      uint
+//	   - This unsigned integer value will be used to set the
+//	     maximum number of characters allowed in a text display
+//	     line for error prefix information.
 //
-//       If 'maxErrPrefixTextLineLength' is set to a value of zero
-//       (0), this method will take no action and return.
-//
+//	     If 'maxErrPrefixTextLineLength' is set to a value of zero
+//	     (0), this method will take no action and return.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  --- NONE ---
-//
-//
+//	--- NONE ---
 func (ePref ErrPref) SetMaxErrPrefTextLineLength(
 	maxErrPrefixTextLineLength uint) {
 
@@ -966,7 +926,6 @@ func (ePref ErrPref) SetMaxErrPrefTextLineLength(
 //
 // This method resets that maximum limit to its default value of
 // 40-characters.
-//
 func (ePref ErrPref) SetMaxErrPrefTextLineLengthToDefault() {
 
 	if ePref.lock == nil {

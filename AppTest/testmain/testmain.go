@@ -1405,49 +1405,46 @@ func (tMain *TestMain) TestMain001() {
 // spaces are converted to "[SPACE]" in the returned string.
 //
 // Reference:
-//    https://www.juniper.net/documentation/en_US/idp5.1/topics/reference/general/intrusion-detection-prevention-custom-attack-object-extended-ascii.html
 //
+//	https://www.juniper.net/documentation/en_US/idp5.1/topics/reference/general/intrusion-detection-prevention-custom-attack-object-extended-ascii.html
 //
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  nonPrintableChars   []rune
-//     - An array of runes containing non-printable characters.
-//       The non-printable characters will be converted to
-//       printable characters.
+//	nonPrintableChars   []rune
+//	   - An array of runes containing non-printable characters.
+//	     The non-printable characters will be converted to
+//	     printable characters.
 //
-//  convertSpace        bool
-//     - Space or white space characters (0x20) are by default
-//       translated as " ". However, if this parameter is set to
-//       'true', space characters will be converted to "[SPACE]".
-//
+//	convertSpace        bool
+//	   - Space or white space characters (0x20) are by default
+//	     translated as " ". However, if this parameter is set to
+//	     'true', space characters will be converted to "[SPACE]".
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  printableChars      string
-//     - This returned string is identical to input parameter
-//       'nonPrintableChars' with the exception that non-printable
-//       characters are translated into printable characters.
-//
+//	printableChars      string
+//	   - This returned string is identical to input parameter
+//	     'nonPrintableChars' with the exception that non-printable
+//	     characters are translated into printable characters.
 //
 // ------------------------------------------------------------------------
 //
 // Example Usage
 //
-//  testStr := "Hello world!\n"
-//  testRunes := []rune(testStr)
+//	testStr := "Hello world!\n"
+//	testRunes := []rune(testStr)
 //
-//  actualStr :=
-//    StrOps{}.NewPtr().
-//      ConvertNonPrintableChars(testRunes, true)
+//	actualStr :=
+//	  StrOps{}.NewPtr().
+//	    ConvertNonPrintableChars(testRunes, true)
 //
-//  ----------------------------------------------------
-//  'actualStr' is now equal to:
-//     "Hello[SPACE]world!\\n"
-//
+//	----------------------------------------------------
+//	'actualStr' is now equal to:
+//	   "Hello[SPACE]world!\\n"
 func (tMain *TestMain) ConvertNonPrintableChars(
 	nonPrintableChars []rune,
 	convertSpace bool,

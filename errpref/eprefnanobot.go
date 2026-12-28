@@ -14,30 +14,26 @@ type errPrefNanobot struct {
 // ErrorPrefixInfo object before adding that object to the end of
 // an array of ErrorPrefixInfo objects.
 //
-//
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  newErrPrefix        string
-//     - The new error prefix string. Typically this is the
-//       name of the function or method associated which is
-//       currently executing.
+//	newErrPrefix        string
+//	   - The new error prefix string. Typically this is the
+//	     name of the function or method associated which is
+//	     currently executing.
 //
 //
-//  newErrContext       string
-//     - This is the error context information associated with the
-//       new error prefix ('newErrPrefix'). This parameter is
-//       optional and will accept an empty string.
-//
+//	newErrContext       string
+//	   - This is the error context information associated with the
+//	     new error prefix ('newErrPrefix'). This parameter is
+//	     optional and will accept an empty string.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  --- NONE ---
-//
+//	--- NONE ---
 func (ePrefNanobot *errPrefNanobot) addEPrefInfo(
 	newErrPrefix string,
 	newErrContext string,
@@ -100,7 +96,6 @@ func (ePrefNanobot *errPrefNanobot) addEPrefInfo(
 //
 // This method applies system default string delimiters when
 // parsing error prefix strings.
-//
 func (ePrefNanobot *errPrefNanobot) extractLastErrPrfInfo(
 	errPref string) ErrorPrefixInfo {
 
@@ -139,70 +134,68 @@ func (ePrefNanobot *errPrefNanobot) extractLastErrPrfInfo(
 // formatErrPrefixComponents - Returns a string of formatted error
 // prefix information based on an array of error prefix elements.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  leadingTextStr                     string
-//     - This text string will be prefixed to the beginning of the
-//       formatted error prefix information returned by this
-//       method.
+//	leadingTextStr                     string
+//	   - This text string will be prefixed to the beginning of the
+//	     formatted error prefix information returned by this
+//	     method.
 //
 //
-//  trailingTextStr                    string
-//     - This text string will be appended or suffixed to the end
-//       of the formatted error prefix information returned by this
-//       method.
+//	trailingTextStr                    string
+//	   - This text string will be appended or suffixed to the end
+//	     of the formatted error prefix information returned by this
+//	     method.
 //
 //
-//  maxErrPrefixTextLineLength         uint
-//     - This unsigned integer value will be used to set the
-//       maximum number of characters allowed in a text display
-//       line for error prefix information.
+//	maxErrPrefixTextLineLength         uint
+//	   - This unsigned integer value will be used to set the
+//	     maximum number of characters allowed in a text display
+//	     line for error prefix information.
 //
-//       If 'maxErrPrefixTextLineLength' is set to a value of zero
-//       (0), this method automatically set this value to the
-//       current default maximum line length.
-//
-//
-//  isLastLineTerminatedWithNewLine    bool
-//     - By default, the last line of error prefix strings ARE NOT
-//       terminated with a new line character ('\n'). In other
-//       words, by default, the last line of returned error prefix
-//       strings do not end with a new line character ('\n').
-//
-//       If this parameter is set to 'true', the last line of the
-//       error prefix strings returned by this method WILL BE
-//       terminated with a new line character ('\n').
+//	     If 'maxErrPrefixTextLineLength' is set to a value of zero
+//	     (0), this method automatically set this value to the
+//	     current default maximum line length.
 //
 //
-//  delimiters                    ErrPrefixDelimiters
-//     - An instance of ErrPrefixDelimiters containing string
-//       delimiters used to join error prefix and error context
-//       elements.
+//	isLastLineTerminatedWithNewLine    bool
+//	   - By default, the last line of error prefix strings ARE NOT
+//	     terminated with a new line character ('\n'). In other
+//	     words, by default, the last line of returned error prefix
+//	     strings do not end with a new line character ('\n').
 //
-//       The key components of an ErrPrefixDelimiters object are
-//       listed as follows:
-//         New Line Error Prefix Delimiter
-//         In-Line Error Prefix Delimiter
-//         New Line Error Context Delimiter
-//         In-Line Error Context Delimiter
+//	     If this parameter is set to 'true', the last line of the
+//	     error prefix strings returned by this method WILL BE
+//	     terminated with a new line character ('\n').
 //
 //
-//  prefixContextCol                   []ErrorPrefixInfo
-//     - An array of ErrorPrefixInfo objects containing the error
-//       prefix and error context information which will be
-//       converted to a single string returned by this method.
+//	delimiters                    ErrPrefixDelimiters
+//	   - An instance of ErrPrefixDelimiters containing string
+//	     delimiters used to join error prefix and error context
+//	     elements.
+//
+//	     The key components of an ErrPrefixDelimiters object are
+//	     listed as follows:
+//	       New Line Error Prefix Delimiter
+//	       In-Line Error Prefix Delimiter
+//	       New Line Error Context Delimiter
+//	       In-Line Error Context Delimiter
+//
+//
+//	prefixContextCol                   []ErrorPrefixInfo
+//	   - An array of ErrorPrefixInfo objects containing the error
+//	     prefix and error context information which will be
+//	     converted to a single string returned by this method.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  string
-//     - This method will return a string containing formatted
-//       error prefix and error context information.
-//
+//	string
+//	   - This method will return a string containing formatted
+//	     error prefix and error context information.
 func (ePrefNanobot *errPrefNanobot) formatErrPrefixComponents(
 	leadingTextStr string,
 	trailingTextStr string,
@@ -338,7 +331,6 @@ func (ePrefNanobot *errPrefNanobot) formatErrPrefixComponents(
 
 // ptr() - Returns a pointer to a new instance of
 // errPrefNanobot.
-//
 func (ePrefNanobot errPrefNanobot) ptr() *errPrefNanobot {
 
 	if ePrefNanobot.lock == nil {
@@ -366,39 +358,35 @@ func (ePrefNanobot errPrefNanobot) ptr() *errPrefNanobot {
 // context, this new error context string will be associated
 // with that error prefix.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  newErrContext       string
-//     - This string holds the new error context information. If
-//       the last error prefix in the 'errPrefixCollection' already
-//       has an associated error context, that context will be
-//       deleted and replaced by 'newErrContext'. If, however, the
-//       last error prefix does NOT have an associated error
-//       context, this 'newErrContext' string will be added and
-//       associated with that last error prefix.
+//	newErrContext       string
+//	   - This string holds the new error context information. If
+//	     the last error prefix in the 'errPrefixCollection' already
+//	     has an associated error context, that context will be
+//	     deleted and replaced by 'newErrContext'. If, however, the
+//	     last error prefix does NOT have an associated error
+//	     context, this 'newErrContext' string will be added and
+//	     associated with that last error prefix.
 //
-//       If 'newErrContext' is 'empty', this method will take no
-//       action and exit.
+//	     If 'newErrContext' is 'empty', this method will take no
+//	     action and exit.
 //
 //
-//  errPrefixCollection []ErrorPrefixInfo
-//      - An array of ErrorPrefixInfo objects. Each object defines
-//        an error prefix/context pair. The 'newErrContext' string
-//        will be configured as the error context data for the last
-//        ErrorPrefixInfo object in this collection.
+//	errPrefixCollection []ErrorPrefixInfo
+//	    - An array of ErrorPrefixInfo objects. Each object defines
+//	      an error prefix/context pair. The 'newErrContext' string
+//	      will be configured as the error context data for the last
+//	      ErrorPrefixInfo object in this collection.
 //
-//        If the 'errPrefixCollection' is empty, this method will
-//        take no action and exit.
-//
+//	      If the 'errPrefixCollection' is empty, this method will
+//	      take no action and exit.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
-//
-//
 func (ePrefNanobot *errPrefNanobot) setLastCtx(
 	newErrContext string,
 	errPrefixCollection []ErrorPrefixInfo) {

@@ -14,40 +14,37 @@ type errPrefMolecule struct {
 // string builder. This algorithm is designed for Error Prefixes
 // that DO have an associated error context string.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  strBuilder          *strings.Builder
-//     - This method will write output characters to this string
-//       builder.
+//	strBuilder          *strings.Builder
+//	   - This method will write output characters to this string
+//	     builder.
 //
 //
-//  lineLenCalc         *EPrefixLineLenCalc
-//     - Pointer to an instance of EPrefixLineLenCalc. This object
-//       contains all the data and line length calculations
-//       necessary to format the error prefix string and associated
-//       error context information. The formatted string will be
-//       written to the string builder object passed through input
-//       parameter 'strBuilder'.
-//
+//	lineLenCalc         *EPrefixLineLenCalc
+//	   - Pointer to an instance of EPrefixLineLenCalc. This object
+//	     contains all the data and line length calculations
+//	     necessary to format the error prefix string and associated
+//	     error context information. The formatted string will be
+//	     written to the string builder object passed through input
+//	     parameter 'strBuilder'.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'.
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'.
 //
-//       If errors are encountered during processing, the returned
-//       error Type will encapsulate an error message. This
-//       returned error message will incorporate the method chain
-//       and text passed by input parameter, 'ePrefix'. The
-//       'ePrefix' text will be attached to the beginning of the
-//       error message.
-//
+//	     If errors are encountered during processing, the returned
+//	     error Type will encapsulate an error message. This
+//	     returned error message will incorporate the method chain
+//	     and text passed by input parameter, 'ePrefix'. The
+//	     'ePrefix' text will be attached to the beginning of the
+//	     error message.
 func (ePrefMolecule *errPrefMolecule) writeNewEPrefWithContext(
 	strBuilder *strings.Builder,
 	lineLenCalc *EPrefixLineLenCalc) error {
@@ -157,40 +154,37 @@ func (ePrefMolecule *errPrefMolecule) writeNewEPrefWithContext(
 // string builder. This algorithm is designed for Error Prefixes
 // that do NOT have an associated error context string.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  strBuilder          *strings.Builder
-//     - This method will write output characters to this string
-//       builder.
+//	strBuilder          *strings.Builder
+//	   - This method will write output characters to this string
+//	     builder.
 //
 //
-//  lineLenCalc         *EPrefixLineLenCalc
-//     - Pointer to an instance of EPrefixLineLenCalc. This object
-//       contains all the data and line length calculations
-//       necessary to format the error prefix string and associated
-//       error context information. The formatted string will be
-//       written to the string builder object passed through input
-//       parameter 'strBuilder'.
-//
+//	lineLenCalc         *EPrefixLineLenCalc
+//	   - Pointer to an instance of EPrefixLineLenCalc. This object
+//	     contains all the data and line length calculations
+//	     necessary to format the error prefix string and associated
+//	     error context information. The formatted string will be
+//	     written to the string builder object passed through input
+//	     parameter 'strBuilder'.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'.
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'.
 //
-//       If errors are encountered during processing, the returned
-//       error Type will encapsulate an error message. This
-//       returned error message will incorporate the method chain
-//       and text passed by input parameter, 'ePrefix'. The
-//       'ePrefix' text will be attached to the beginning of the
-//       error message.
-//
+//	     If errors are encountered during processing, the returned
+//	     error Type will encapsulate an error message. This
+//	     returned error message will incorporate the method chain
+//	     and text passed by input parameter, 'ePrefix'. The
+//	     'ePrefix' text will be attached to the beginning of the
+//	     error message.
 func (ePrefMolecule *errPrefMolecule) writeNewEPrefWithOutContext(
 	strBuilder *strings.Builder,
 	lineLenCalc *EPrefixLineLenCalc) error {

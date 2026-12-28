@@ -15,46 +15,43 @@ type errPrefixDtoNanobot struct {
 // distinction. This wrapper method returns a pointer to the copied
 // ErrPrefixDto object.
 //
-//
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefixDto          *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. This method
-//       will NOT change the values of internal member variables
-//       contained in this object.
+//	ePrefixDto          *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this object.
 //
-//       If this ErrPrefixDto instance proves to be invalid, an
-//       error will be returned.
+//	     If this ErrPrefixDto instance proves to be invalid, an
+//	     error will be returned.
 //
 //
-//  eMsg                string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'eMsg'.
-//
+//	eMsg                string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'eMsg'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  *ErrPrefixDto
-//     - If this method completes successfully, a deep copy of
-//       input parameter 'ePrefixDto' will be returned as a pointer
-//       to a new instance of ErrPrefixDto
+//	*ErrPrefixDto
+//	   - If this method completes successfully, a deep copy of
+//	     input parameter 'ePrefixDto' will be returned as a pointer
+//	     to a new instance of ErrPrefixDto
 //
 //
-//  error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'eMsg'. The
-//       'eMsg' text will be prefixed to the beginning of the returned
-//       error message.
-//
+//	error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'eMsg'. The
+//	     'eMsg' text will be prefixed to the beginning of the returned
+//	     error message.
 func (ePrefixDtoNanobot *errPrefixDtoNanobot) copyOutErrPrefDtoPtr(
 	ePrefixDto *ErrPrefixDto,
 	eMsg string) (
@@ -85,23 +82,20 @@ func (ePrefixDtoNanobot *errPrefixDtoNanobot) copyOutErrPrefDtoPtr(
 // deleteLastErrContext - Deletes the Last Context for the
 // last error prefix in the sequence.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefixDto          *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. The last error
-//       context for the last error prefix contained in this
-//       ErrPrefixDto object will be deleted.
-//
+//	ePrefixDto          *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. The last error
+//	     context for the last error prefix contained in this
+//	     ErrPrefixDto object will be deleted.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  --- NONE ---
-//
+//	--- NONE ---
 func (ePrefixDtoNanobot *errPrefixDtoNanobot) deleteLastErrContext(
 	ePrefixDto *ErrPrefixDto) {
 
@@ -136,7 +130,6 @@ func (ePrefixDtoNanobot *errPrefixDtoNanobot) deleteLastErrContext(
 }
 
 // ptr - Returns a pointer to a new instance of errPrefixDtoNanobot.
-//
 func (ePrefixDtoNanobot errPrefixDtoNanobot) ptr() *errPrefixDtoNanobot {
 
 	if ePrefixDtoNanobot.lock == nil {
@@ -163,56 +156,53 @@ func (ePrefixDtoNanobot errPrefixDtoNanobot) ptr() *errPrefixDtoNanobot {
 // All existing error prefix and error context information in this
 // ErrPrefixDto instance will be overwritten and deleted.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  errPrefDto          *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. Data values in
-//       this ErrPrefixDto object will be overwritten an set to new
-//       values extracted from input parameter, 'iEPref'.
+//	errPrefDto          *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. Data values in
+//	     this ErrPrefixDto object will be overwritten an set to new
+//	     values extracted from input parameter, 'iEPref'.
 //
 //
-//  iEPref              IBuilderErrorPrefix
-//     - An object which implements the IBuilderErrorPrefix
-//       interface.
+//	iEPref              IBuilderErrorPrefix
+//	   - An object which implements the IBuilderErrorPrefix
+//	     interface.
 //
-//       This interface contains a method named,
-//       'GetEPrefStrings()'. This method returns a two dimensional
-//       array of strings. Each 2-Dimensional array element holds a
-//       separate string for error prefix and error context.
+//	     This interface contains a method named,
+//	     'GetEPrefStrings()'. This method returns a two dimensional
+//	     array of strings. Each 2-Dimensional array element holds a
+//	     separate string for error prefix and error context.
 //
-//       Information extracted from this object will generate error
-//       prefix information used to overwrite and replace the error
-//       prefix and error context information in the input
-//       parameter, 'errPrefDto'.
+//	     Information extracted from this object will generate error
+//	     prefix information used to overwrite and replace the error
+//	     prefix and error context information in the input
+//	     parameter, 'errPrefDto'.
 //
 //
-//  errorPrefStr        string
-//     - This parameter contains an error prefix string which is
-//       included in all returned error messages. Usually, it
-//       contains the names of the calling method or methods.
+//	errorPrefStr        string
+//	   - This parameter contains an error prefix string which is
+//	     included in all returned error messages. Usually, it
+//	     contains the names of the calling method or methods.
 //
-//       If no error prefix information is needed, set this
-//       parameter to an empty string: "".
-//
+//	     If no error prefix information is needed, set this
+//	     parameter to an empty string: "".
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'.
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'.
 //
-//       If errors are encountered during processing, the returned
-//       error Type will encapsulate an error message. This
-//       returned error message will incorporate the method chain
-//       and text passed by input parameter, 'errorPrefStr'. The
-//       'errorPrefStr' text will be attached to the beginning of
-//       the error message.
-//
+//	     If errors are encountered during processing, the returned
+//	     error Type will encapsulate an error message. This
+//	     returned error message will incorporate the method chain
+//	     and text passed by input parameter, 'errorPrefStr'. The
+//	     'errorPrefStr' text will be attached to the beginning of
+//	     the error message.
 func (ePrefixDtoNanobot *errPrefixDtoNanobot) setFromIBuilder(
 	errPrefDto *ErrPrefixDto,
 	iEPref IBuilderErrorPrefix,
@@ -278,63 +268,61 @@ func (ePrefixDtoNanobot *errPrefixDtoNanobot) setFromIBuilder(
 // interface.
 //
 // The IBasicErrorPrefix interface contains the method:
-//  GetEPrefStrings() [][2]string
+//
+//	GetEPrefStrings() [][2]string
 //
 // IMPORTANT
 // All existing error prefix and error context information in this
 // ErrPrefixDto instance (errPrefDto) will be overwritten and
 // deleted.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  errPrefDto          *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. Data values in
-//       this ErrPrefixDto object will be overwritten an set to new
-//       values extracted from input parameter, 'iEPref'.
+//	errPrefDto          *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. Data values in
+//	     this ErrPrefixDto object will be overwritten an set to new
+//	     values extracted from input parameter, 'iEPref'.
 //
 //
-//  iEPref              IBasicErrorPrefix
-//     - An object which implements the IBasicErrorPrefix
-//       interface.
+//	iEPref              IBasicErrorPrefix
+//	   - An object which implements the IBasicErrorPrefix
+//	     interface.
 //
-//       This interface contains one method, 'GetEPrefStrings()'.
-//       This single method returns a two dimensional array of
-//       strings. Each 2-Dimensional array element holds a separate
-//       string for error prefix and error context.
+//	     This interface contains one method, 'GetEPrefStrings()'.
+//	     This single method returns a two dimensional array of
+//	     strings. Each 2-Dimensional array element holds a separate
+//	     string for error prefix and error context.
 //
-//       Information extracted from this object will generate error
-//       prefix information used to overwrite and replace the error
-//       prefix and error context information in the input
-//       parameter, 'errPrefDto'.
+//	     Information extracted from this object will generate error
+//	     prefix information used to overwrite and replace the error
+//	     prefix and error context information in the input
+//	     parameter, 'errPrefDto'.
 //
 //
-//  errorPrefStr        string
-//     - This parameter contains an error prefix string which is
-//       included in all returned error messages. Usually, it
-//       contains the names of the calling method or methods.
+//	errorPrefStr        string
+//	   - This parameter contains an error prefix string which is
+//	     included in all returned error messages. Usually, it
+//	     contains the names of the calling method or methods.
 //
-//       If no error prefix information is needed, set this
-//       parameter to an empty string: "".
-//
+//	     If no error prefix information is needed, set this
+//	     parameter to an empty string: "".
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'.
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'.
 //
-//       If errors are encountered during processing, the returned
-//       error Type will encapsulate an error message. This
-//       returned error message will incorporate the method chain
-//       and text passed by input parameter, 'errorPrefStr'. The
-//       'errorPrefStr' text will be attached to the beginning of
-//       the error message.
-//
+//	     If errors are encountered during processing, the returned
+//	     error Type will encapsulate an error message. This
+//	     returned error message will incorporate the method chain
+//	     and text passed by input parameter, 'errorPrefStr'. The
+//	     'errorPrefStr' text will be attached to the beginning of
+//	     the error message.
 func (ePrefixDtoNanobot *errPrefixDtoNanobot) setFromIBasicErrorPrefix(
 	errPrefDto *ErrPrefixDto,
 	iEPref IBasicErrorPrefix,
@@ -421,52 +409,49 @@ func (ePrefixDtoNanobot *errPrefixDtoNanobot) setFromIBasicErrorPrefix(
 // parameter, 'iEPref', a string which contains error prefix
 // information.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  errPrefDto          *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. Data values in
-//       this ErrPrefixDto object will be overwritten an set to new
-//       values extracted from input parameter, 'iEPref'.
+//	errPrefDto          *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. Data values in
+//	     this ErrPrefixDto object will be overwritten an set to new
+//	     values extracted from input parameter, 'iEPref'.
 //
 //
-//  iEPref              string
-//     - A string containing error prefix information which will be
-//       extracted and used to overwrite the existing error prefix
-//       information contained in input parameter, 'errPrefDto'.
+//	iEPref              string
+//	   - A string containing error prefix information which will be
+//	     extracted and used to overwrite the existing error prefix
+//	     information contained in input parameter, 'errPrefDto'.
 //
-//       If this string is delimited by new line characters ("\n")
-//       an array of strings will be created and used to create
-//       multiple error prefix entries in the 'errPrefDto'
-//       ErrorPrefixInfo collection.
+//	     If this string is delimited by new line characters ("\n")
+//	     an array of strings will be created and used to create
+//	     multiple error prefix entries in the 'errPrefDto'
+//	     ErrorPrefixInfo collection.
 //
 //
-//  errorPrefStr        string
-//     - This parameter contains an error prefix string which is
-//       included in all returned error messages. Usually, it
-//       contains the names of the calling method or methods.
+//	errorPrefStr        string
+//	   - This parameter contains an error prefix string which is
+//	     included in all returned error messages. Usually, it
+//	     contains the names of the calling method or methods.
 //
-//       If no error prefix information is needed, set this
-//       parameter to an empty string: "".
-//
+//	     If no error prefix information is needed, set this
+//	     parameter to an empty string: "".
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'.
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'.
 //
-//       If errors are encountered during processing, the returned
-//       error Type will encapsulate an error message. This
-//       returned error message will incorporate the method chain
-//       and text passed by input parameter, 'errorPrefStr'. The
-//       'errorPrefStr' text will be attached to the beginning of
-//       the error message.
-//
+//	     If errors are encountered during processing, the returned
+//	     error Type will encapsulate an error message. This
+//	     returned error message will incorporate the method chain
+//	     and text passed by input parameter, 'errorPrefStr'. The
+//	     'errorPrefStr' text will be attached to the beginning of
+//	     the error message.
 func (ePrefixDtoNanobot *errPrefixDtoNanobot) setFromString(
 	errPrefDto *ErrPrefixDto,
 	iEPref string,
@@ -520,54 +505,51 @@ func (ePrefixDtoNanobot *errPrefixDtoNanobot) setFromString(
 // 'iEPref', a pointer to a string builder which contains error
 // prefix information.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  errPrefDto          *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. Data values in
-//       this ErrPrefixDto object will be overwritten an set to new
-//       values extracted from input parameter, 'iEPref'.
+//	errPrefDto          *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. Data values in
+//	     this ErrPrefixDto object will be overwritten an set to new
+//	     values extracted from input parameter, 'iEPref'.
 //
 //
-//  iEPref              *strings.Builder
-//     - A pointer to a string Builder object. The object's
-//       internal string value contains error prefix information
-//       which will be extracted and used to overwrite the existing
-//       error prefix information contained in input parameter,
-//       'errPrefDto'.
+//	iEPref              *strings.Builder
+//	   - A pointer to a string Builder object. The object's
+//	     internal string value contains error prefix information
+//	     which will be extracted and used to overwrite the existing
+//	     error prefix information contained in input parameter,
+//	     'errPrefDto'.
 //
-//       If this string is delimited by new line characters ("\n")
-//       an array of strings will be created and used to create
-//       multiple error prefix entries in the 'errPrefDto'
-//       ErrorPrefixInfo collection.
+//	     If this string is delimited by new line characters ("\n")
+//	     an array of strings will be created and used to create
+//	     multiple error prefix entries in the 'errPrefDto'
+//	     ErrorPrefixInfo collection.
 //
 //
-//  errorPrefStr        string
-//     - This parameter contains an error prefix string which is
-//       included in all returned error messages. Usually, it
-//       contains the names of the calling method or methods.
+//	errorPrefStr        string
+//	   - This parameter contains an error prefix string which is
+//	     included in all returned error messages. Usually, it
+//	     contains the names of the calling method or methods.
 //
-//       If no error prefix information is needed, set this
-//       parameter to an empty string: "".
-//
+//	     If no error prefix information is needed, set this
+//	     parameter to an empty string: "".
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'.
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'.
 //
-//       If errors are encountered during processing, the returned
-//       error Type will encapsulate an error message. This
-//       returned error message will incorporate the method chain
-//       and text passed by input parameter, 'errorPrefStr'. The
-//       'errorPrefStr' text will be attached to the beginning of
-//       the error message.
-//
+//	     If errors are encountered during processing, the returned
+//	     error Type will encapsulate an error message. This
+//	     returned error message will incorporate the method chain
+//	     and text passed by input parameter, 'errorPrefStr'. The
+//	     'errorPrefStr' text will be attached to the beginning of
+//	     the error message.
 func (ePrefixDtoNanobot *errPrefixDtoNanobot) setFromStringBuilder(
 	errPrefDto *ErrPrefixDto,
 	iEPref *strings.Builder,
@@ -637,52 +619,49 @@ func (ePrefixDtoNanobot *errPrefixDtoNanobot) setFromStringBuilder(
 // parameter, 'iEPref', a string array which contains error prefix
 // information.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  errPrefDto          *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. Data values in
-//       this ErrPrefixDto object will be overwritten an set to new
-//       values extracted from input parameter, 'iEPref'.
+//	errPrefDto          *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. Data values in
+//	     this ErrPrefixDto object will be overwritten an set to new
+//	     values extracted from input parameter, 'iEPref'.
 //
 //
-//  iEPref              []string
-//     - A string containing error prefix information which will be
-//       extracted and used to overwrite the existing error prefix
-//       information contained in input parameter, 'errPrefDto'.
+//	iEPref              []string
+//	   - A string containing error prefix information which will be
+//	     extracted and used to overwrite the existing error prefix
+//	     information contained in input parameter, 'errPrefDto'.
 //
-//       If this string is delimited by new line characters ("\n")
-//       an array of strings will be created and used to create
-//       multiple error prefix entries in the 'errPrefDto'
-//       ErrorPrefixInfo collection.
+//	     If this string is delimited by new line characters ("\n")
+//	     an array of strings will be created and used to create
+//	     multiple error prefix entries in the 'errPrefDto'
+//	     ErrorPrefixInfo collection.
 //
 //
-//  errorPrefStr        string
-//     - This parameter contains an error prefix string which is
-//       included in all returned error messages. Usually, it
-//       contains the names of the calling method or methods.
+//	errorPrefStr        string
+//	   - This parameter contains an error prefix string which is
+//	     included in all returned error messages. Usually, it
+//	     contains the names of the calling method or methods.
 //
-//       If no error prefix information is needed, set this
-//       parameter to an empty string: "".
-//
+//	     If no error prefix information is needed, set this
+//	     parameter to an empty string: "".
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'.
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'.
 //
-//       If errors are encountered during processing, the returned
-//       error Type will encapsulate an error message. This
-//       returned error message will incorporate the method chain
-//       and text passed by input parameter, 'errorPrefStr'. The
-//       'errorPrefStr' text will be attached to the beginning of
-//       the error message.
-//
+//	     If errors are encountered during processing, the returned
+//	     error Type will encapsulate an error message. This
+//	     returned error message will incorporate the method chain
+//	     and text passed by input parameter, 'errorPrefStr'. The
+//	     'errorPrefStr' text will be attached to the beginning of
+//	     the error message.
 func (ePrefixDtoNanobot *errPrefixDtoNanobot) setFromStringArray(
 	errPrefDto *ErrPrefixDto,
 	iEPref []string,
@@ -749,56 +728,53 @@ func (ePrefixDtoNanobot *errPrefixDtoNanobot) setFromStringArray(
 // two two dimensional string array contained in input parameter,
 // 'iEPref'.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  errPrefDto          *ErrPrefixDto
-//     - A pointer to an instance of ErrPrefixDto. Data values in
-//       this ErrPrefixDto object will be overwritten an set to new
-//       values extracted from input parameter, 'iEPref'.
+//	errPrefDto          *ErrPrefixDto
+//	   - A pointer to an instance of ErrPrefixDto. Data values in
+//	     this ErrPrefixDto object will be overwritten an set to new
+//	     values extracted from input parameter, 'iEPref'.
 //
 //
-//  iEPref              [][2]string
-//     - A two dimensional string array containing error prefix and
-//       error context strings in pairs.
+//	iEPref              [][2]string
+//	   - A two dimensional string array containing error prefix and
+//	     error context strings in pairs.
 //
-//       iEPref[x][0] - contains an error prefix string.
-//       iEPref[x][0] - contains an error context string if one
-//                      exists. Otherwise, it is populated with an
-//                      empty string.
+//	     iEPref[x][0] - contains an error prefix string.
+//	     iEPref[x][0] - contains an error context string if one
+//	                    exists. Otherwise, it is populated with an
+//	                    empty string.
 //
-//       Information extracted from this array will be used to
-//       generate and transfer error prefix and error context
-//       information to the ErrPrefixDto input parameter,
-//       'errPrefDto'.
+//	     Information extracted from this array will be used to
+//	     generate and transfer error prefix and error context
+//	     information to the ErrPrefixDto input parameter,
+//	     'errPrefDto'.
 //
 //
-//  errorPrefStr        string
-//     - This parameter contains an error prefix string which is
-//       included in all returned error messages. Usually, it
-//       contains the names of the calling method or methods.
+//	errorPrefStr        string
+//	   - This parameter contains an error prefix string which is
+//	     included in all returned error messages. Usually, it
+//	     contains the names of the calling method or methods.
 //
-//       If no error prefix information is needed, set this
-//       parameter to an empty string: "".
-//
+//	     If no error prefix information is needed, set this
+//	     parameter to an empty string: "".
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'.
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'.
 //
-//       If errors are encountered during processing, the returned
-//       error Type will encapsulate an error message. This
-//       returned error message will incorporate the method chain
-//       and text passed by input parameter, 'errorPrefStr'. The
-//       'errorPrefStr' text will be attached to the beginning of
-//       the error message.
-//
+//	     If errors are encountered during processing, the returned
+//	     error Type will encapsulate an error message. This
+//	     returned error message will incorporate the method chain
+//	     and text passed by input parameter, 'errorPrefStr'. The
+//	     'errorPrefStr' text will be attached to the beginning of
+//	     the error message.
 func (ePrefixDtoNanobot *errPrefixDtoNanobot) setFromTwoDStrArray(
 	errPrefDto *ErrPrefixDto,
 	iEPref [][2]string,

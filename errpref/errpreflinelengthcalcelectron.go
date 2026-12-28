@@ -23,50 +23,48 @@ type ePrefixLineLenCalcElectron struct {
 //
 // Input Parameters
 //
-//  targetLineLenCalc          *EPrefixLineLenCalc
-//     - A pointer to an instance of EPrefixLineLenCalc. This
-//       method WILL CHANGE AND OVERWRITE all values of internal
-//       member variables encapsulated in this object to achieve
-//       the method's objectives.
+//	targetLineLenCalc          *EPrefixLineLenCalc
+//	   - A pointer to an instance of EPrefixLineLenCalc. This
+//	     method WILL CHANGE AND OVERWRITE all values of internal
+//	     member variables encapsulated in this object to achieve
+//	     the method's objectives.
 //
-//       This EPrefixLineLenCalc instance will receive all the
-//       data values contained from input parameter
-//       'incomingLineLenCalc'. When the copy operation is
-//       completed, the data values in 'targetLineLenCalc' will be
-//       identical to those contained in input parameter,
-//       'incomingLineLenCalc'.
-//
-//
-//  incomingLineLenCalc        *EPrefixLineLenCalc
-//     - A pointer to an instance of EPrefixLineLenCalc. This method
-//       will NOT change the values of internal member variables
-//       contained in this instance.
-//
-//       All data values in this EPrefixLineLenCalc instance will be
-//       copied to input parameter 'targetLineLenCalc'.
-//
-//       If this EPrefixLineLenCalc instance proves to be invalid, an
-//       error will be returned.
+//	     This EPrefixLineLenCalc instance will receive all the
+//	     data values contained from input parameter
+//	     'incomingLineLenCalc'. When the copy operation is
+//	     completed, the data values in 'targetLineLenCalc' will be
+//	     identical to those contained in input parameter,
+//	     'incomingLineLenCalc'.
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Be sure to leave a space at the end of
-//       'ePrefix'.
+//	incomingLineLenCalc        *EPrefixLineLenCalc
+//	   - A pointer to an instance of EPrefixLineLenCalc. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this instance.
 //
+//	     All data values in this EPrefixLineLenCalc instance will be
+//	     copied to input parameter 'targetLineLenCalc'.
+//
+//	     If this EPrefixLineLenCalc instance proves to be invalid, an
+//	     error will be returned.
+//
+//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Be sure to leave a space at the end of
+//	     'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  err                 error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'.
-//
+//	err                 error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'.
 func (ePrefLineLenCalcElectron *ePrefixLineLenCalcElectron) copyIn(
 	targetLineLenCalc *EPrefixLineLenCalc,
 	incomingLineLenCalc *EPrefixLineLenCalc,
@@ -141,45 +139,42 @@ func (ePrefLineLenCalcElectron *ePrefixLineLenCalcElectron) copyIn(
 // input parameter 'lineLenCalc' and returns that data as a new
 // instance EPrefixLineLenCalc.
 //
-//
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  lineLenCalc         *EPrefixLineLenCalc
-//     - A pointer to an instance of EPrefixLineLenCalc. This method
-//       will NOT change the values of internal member variables
-//       contained in this object.
+//	lineLenCalc         *EPrefixLineLenCalc
+//	   - A pointer to an instance of EPrefixLineLenCalc. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this object.
 //
-//       If this EPrefixLineLenCalc instance proves to be invalid, an
-//       error will be returned.
+//	     If this EPrefixLineLenCalc instance proves to be invalid, an
+//	     error will be returned.
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  EPrefixLineLenCalc
-//     - If this method completes successfully, a deep copy of
-//       input parameter 'lineLenCalc' will be returned.
+//	EPrefixLineLenCalc
+//	   - If this method completes successfully, a deep copy of
+//	     input parameter 'lineLenCalc' will be returned.
 //
 //
-//  error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'. The
-//       'ePrefix' text will be prefixed to the beginning of the returned
-//       error message.
-//
+//	error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'. The
+//	     'ePrefix' text will be prefixed to the beginning of the returned
+//	     error message.
 func (ePrefLineLenCalcElectron *ePrefixLineLenCalcElectron) copyOut(
 	lineLenCalc *EPrefixLineLenCalc,
 	ePrefix string) (
@@ -254,7 +249,6 @@ func (ePrefLineLenCalcElectron *ePrefixLineLenCalcElectron) copyOut(
 //
 // If the data values for the two EPrefixLineLenCalc objects ARE
 // NOT EQUAL, this method will return 'false'.
-//
 func (ePrefLineLenCalcElectron *ePrefixLineLenCalcElectron) equal(
 	lineLenCalcOne *EPrefixLineLenCalc,
 	lineLenCalcTwo *EPrefixLineLenCalc,
@@ -319,7 +313,6 @@ func (ePrefLineLenCalcElectron *ePrefixLineLenCalcElectron) equal(
 
 // ptr() - Returns a pointer to a new instance of
 // ePrefixLineLenCalcElectron.
-//
 func (ePrefLineLenCalcElectron ePrefixLineLenCalcElectron) ptr() *ePrefixLineLenCalcElectron {
 
 	if ePrefLineLenCalcElectron.lock == nil {

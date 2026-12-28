@@ -11,7 +11,6 @@ import (
 // performed, these associated methods determine how many error
 // prefix and error context strings can be accommodated on the same
 // line of text give a maximum line length limit.
-//
 type EPrefixLineLenCalc struct {
 	ePrefDelimiters    ErrPrefixDelimiters
 	errorPrefixInfo    ErrorPrefixInfo
@@ -25,10 +24,8 @@ type EPrefixLineLenCalc struct {
 // Maximum Error String Length (EPrefixLineLenCalc.maxErrStringLength),
 // this method returns 'true'.
 //
-//  currentLineStrLen > maxErrStringLength == true
-//  currentLineStrLen <= maxErrStringLength == false
-//
-//
+//	currentLineStrLen > maxErrStringLength == true
+//	currentLineStrLen <= maxErrStringLength == false
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) CurrLineLenExceedsMaxLineLen() bool {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -51,43 +48,39 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) CurrLineLenExceedsMaxLineLen() boo
 // proceeds to copy the internal member data variable values to the
 // current EPrefixLineLenCalc instance.
 //
-//
 // ----------------------------------------------------------------
 //
-// Input Parameters
+// # Input Parameters
+//
+//	incomingLineLenCalc        *EPrefixLineLenCalc
+//	   - A pointer to an instance of EPrefixLineLenCalc. This method
+//	     will NOT change the values of internal member variables
+//	     contained in this instance.
+//
+//	     All data values in this EPrefixLineLenCalc instance will
+//	     be copied to current EPrefixLineLenCalc instance
+//	     ('ePrefixLineLenCalc').
+//
+//	     If this EPrefixLineLenCalc instance proves to be invalid,
+//	     an error will be returned.
 //
 //
-//  incomingLineLenCalc        *EPrefixLineLenCalc
-//     - A pointer to an instance of EPrefixLineLenCalc. This method
-//       will NOT change the values of internal member variables
-//       contained in this instance.
-//
-//       All data values in this EPrefixLineLenCalc instance will
-//       be copied to current EPrefixLineLenCalc instance
-//       ('ePrefixLineLenCalc').
-//
-//       If this EPrefixLineLenCalc instance proves to be invalid,
-//       an error will be returned.
-//
-//
-//  ePrefix                    string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix                    string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  err                        error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'.
-//
+//	err                        error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'.
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) CopyIn(
 	incomingLineLenCalc *EPrefixLineLenCalc,
 	ePrefix string) error {
@@ -115,38 +108,35 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) CopyIn(
 // returned copy and the current EPrefixLineLenCalc instance are
 // identical in all respects.
 //
-//
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  EPrefixLineLenCalc
-//     - If this method completes successfully, a deep copy of the
-//       current EPrefixLineLenCalc instance will be returned through
-//       this parameter as a completely new instance of
-//       EPrefixLineLenCalc.
+//	EPrefixLineLenCalc
+//	   - If this method completes successfully, a deep copy of the
+//	     current EPrefixLineLenCalc instance will be returned through
+//	     this parameter as a completely new instance of
+//	     EPrefixLineLenCalc.
 //
 //
-//  error
-//     - If this method completes successfully, the returned error Type
-//       is set to 'nil'. If errors are encountered during processing,
-//       the returned error Type will encapsulate an error message.
-//       Note that this error message will incorporate the method
-//       chain and text passed by input parameter, 'ePrefix'. The
-//       'ePrefix' text will be prefixed to the beginning of the returned
-//       error message.
-//
+//	error
+//	   - If this method completes successfully, the returned error Type
+//	     is set to 'nil'. If errors are encountered during processing,
+//	     the returned error Type will encapsulate an error message.
+//	     Note that this error message will incorporate the method
+//	     chain and text passed by input parameter, 'ePrefix'. The
+//	     'ePrefix' text will be prefixed to the beginning of the returned
+//	     error message.
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) CopyOut(
 	ePrefix string) (
 	EPrefixLineLenCalc,
@@ -175,7 +165,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) CopyOut(
 // IMPORTANT
 // This method will DELETE ALL VALID DATA contained in this
 // instance of EPrefixLineLenCalc.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) Empty() {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -199,29 +188,26 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) Empty() {
 // contained in the current EPrefixLineLenCalc instance are equal
 // to those contained in input parameter, 'lineLenCalcTwo'.
 //
-//
 // ------------------------------------------------------------------------
 //
 // Input Parameters
 //
-//  lineLenCalcTwo      *EPrefixLineLenCalc
-//     - A pointer to an instance of EPrefixLineLenCalc. The data
-//       values contained in this instance will be compared to
-//       those contained in the current EPrefixLineLenCalc instance
-//       (ePrefixLineLenCalc) to determine equality.
-//
+//	lineLenCalcTwo      *EPrefixLineLenCalc
+//	   - A pointer to an instance of EPrefixLineLenCalc. The data
+//	     values contained in this instance will be compared to
+//	     those contained in the current EPrefixLineLenCalc instance
+//	     (ePrefixLineLenCalc) to determine equality.
 //
 // ------------------------------------------------------------------------
 //
 // Return Values
 //
-//  bool
-//     - A boolean flag signaling whether the data values contained
-//       in the current EPrefixLineLenCalc instance are equal to
-//       those contained in input parameter 'lineLenCalcTwo'. If
-//       the data values are equal in all respects, this returned
-//       boolean value will be set to 'true'.
-//
+//	bool
+//	   - A boolean flag signaling whether the data values contained
+//	     in the current EPrefixLineLenCalc instance are equal to
+//	     those contained in input parameter 'lineLenCalcTwo'. If
+//	     the data values are equal in all respects, this returned
+//	     boolean value will be set to 'true'.
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) Equal(
 	lineLenCalcTwo *EPrefixLineLenCalc) bool {
 
@@ -247,10 +233,9 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) Equal(
 // length of the error prefix string exceeds the remaining unused
 // line length.
 //
-//   in-line error prefix delimiter +
-//   error prefix   > Remaining line Length
-//    This method returns 'true'.
-//
+//	in-line error prefix delimiter +
+//	error prefix   > Remaining line Length
+//	 This method returns 'true'.
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) EPrefWithoutContextExceedsRemainLineLen() bool {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -290,12 +275,11 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) EPrefWithoutContextExceedsRemainLi
 // plus in-line error context delimiter plus error context string
 // exceeds the remaining unused line length.
 //
-//   in-line error prefix delimiter +
-//   error prefix +
-//   in-line error context delimiter +
-//   error context                     > Remaining line Length
-//    This method returns 'true'.
-//
+//	in-line error prefix delimiter +
+//	error prefix +
+//	in-line error context delimiter +
+//	error context                     > Remaining line Length
+//	 This method returns 'true'.
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) EPrefixWithContextExceedsRemainLineLen() bool {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -344,7 +328,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) EPrefixWithContextExceedsRemainLin
 //
 // If this method returns 'true', it means that the encapsulated
 // error prefix DOES HAVE an associated error context string.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) ErrPrefixHasContext() bool {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -365,7 +348,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) ErrPrefixHasContext() bool {
 //
 // If this method returns 'true', it means that the Error Context
 // String is empty and has a zero string length.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) ErrorContextIsEmpty() bool {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -389,7 +371,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) ErrorContextIsEmpty() bool {
 //
 // If this method returns 'true', it means that the Error Prefix
 // String is empty and has a zero string length.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) ErrorPrefixIsEmpty() bool {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -409,7 +390,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) ErrorPrefixIsEmpty() bool {
 }
 
 // GetErrorContextStr - Returns the error context string.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetErrorContextStr() string {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -429,7 +409,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetErrorContextStr() string {
 // text display. As soon as the current line string fills up with
 // characters to the maximum allowed line length, the text line
 // will be written out to the display device.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetCurrLineStr() string {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -456,7 +435,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetCurrLineStr() string {
 // As soon as the Current Line String fills up with characters to
 // the maximum allowed line length, the text line will be written
 // out to the display device.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetCurrLineStrLength() uint {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -477,7 +455,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetCurrLineStrLength() uint {
 
 // GetDelimiterInLineErrContext - Returns the In-Line Error Context
 // delimiter as a string.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetDelimiterInLineErrContext() string {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -495,7 +472,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetDelimiterInLineErrContext() str
 
 // GetDelimiterNewLineErrContext - Returns the New Line Error
 // Context delimiter as a string.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetDelimiterNewLineErrContext() string {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -513,7 +489,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetDelimiterNewLineErrContext() st
 
 // GetDelimiterInLineErrPrefix - Returns the In-Line Error Prefix
 // delimiter as a string.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetDelimiterInLineErrPrefix() string {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -531,7 +506,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetDelimiterInLineErrPrefix() stri
 
 // GetDelimiterNewLineErrPrefix - Returns the New Line Error Prefix
 // delimiter as a string.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetDelimiterNewLineErrPrefix() string {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -548,7 +522,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetDelimiterNewLineErrPrefix() str
 }
 
 // GetErrorPrefixStr - Returns the error prefix string.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetErrorPrefixStr() string {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -568,7 +541,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetErrorPrefixStr() string {
 //
 // The value of maximum error string length is returned as an
 // unsigned integer.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetMaxErrStringLength() uint {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -586,11 +558,10 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetMaxErrStringLength() uint {
 // the difference between current line length and Maximum Error
 // String Length.
 //
-//   remainingLineLen = maxErrStringLen - currentLineStringLen
+//	remainingLineLen = maxErrStringLen - currentLineStringLen
 //
 // If currentLineStringLen is greater than Maximum Error String
 // Length, the Remaining String Length is zero.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetRemainingLineLength() uint {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -632,7 +603,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) GetRemainingLineLength() uint {
 // If this method returns 'true', it means that the encapsulated
 // ErrorPrefixInfo object is the last element in an array of
 // ErrorPrefixInfo objects.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) IsErrPrefixLastIndex() bool {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -656,29 +626,26 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) IsErrPrefixLastIndex() bool {
 // that the current EPrefixLineLenCalc instance is valid in all
 // respects.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  --- NONE ---
-//
+//	--- NONE ---
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  bool
-//     - This boolean flag signals whether the current
-//       EPrefixLineLenCalc instance is valid.
+//	bool
+//	   - This boolean flag signals whether the current
+//	     EPrefixLineLenCalc instance is valid.
 //
-//       If this method returns a value of 'false', it signals that
-//       the current EPrefixLineLenCalc instance is invalid.
+//	     If this method returns a value of 'false', it signals that
+//	     the current EPrefixLineLenCalc instance is invalid.
 //
-//       If this method returns a value of 'true', it signals that
-//       the current EPrefixLineLenCalc instance is valid in all
-//       respects.
-//
+//	     If this method returns a value of 'true', it signals that
+//	     the current EPrefixLineLenCalc instance is valid in all
+//	     respects.
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) IsValidInstance() bool {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -709,30 +676,27 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) IsValidInstance() bool {
 // it signals that the current EPrefixLineLenCalc instance is
 // valid in all respects.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this returned error type is set equal to 'nil', it
-//       signals that the current EPrefixLineLenCalc is valid in
-//       all respects.
+//	error
+//	   - If this returned error type is set equal to 'nil', it
+//	     signals that the current EPrefixLineLenCalc is valid in
+//	     all respects.
 //
-//       If this returned error type is NOT equal to 'nil', it
-//       signals that the current EPrefixLineLenCalc is invalid.
-//
+//	     If this returned error type is NOT equal to 'nil', it
+//	     signals that the current EPrefixLineLenCalc is invalid.
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) IsValidInstanceError(
 	ePrefix string) error {
 
@@ -757,7 +721,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) IsValidInstanceError(
 }
 
 // New - Returns a new, empty instance of type EPrefixLineLenCalc.
-//
 func (ePrefixLineLenCalc EPrefixLineLenCalc) New() EPrefixLineLenCalc {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -775,7 +738,6 @@ func (ePrefixLineLenCalc EPrefixLineLenCalc) New() EPrefixLineLenCalc {
 
 // Ptr - Returns a pointer to a new, empty instance of type
 // EPrefixLineLenCalc.
-//
 func (ePrefixLineLenCalc EPrefixLineLenCalc) Ptr() *EPrefixLineLenCalc {
 
 	if ePrefixLineLenCalc.lock == nil {
@@ -801,7 +763,6 @@ func (ePrefixLineLenCalc EPrefixLineLenCalc) Ptr() *EPrefixLineLenCalc {
 // Be sure to set the Maximum Error String Length. Both the Current
 // Line String and the  Maximum Error String Length are essential
 // to line length calculations.
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) SetCurrentLineStr(
 	currentLineStr string) {
 
@@ -824,49 +785,46 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) SetCurrentLineStr(
 // The Error Prefix Delimiters object stores string delimiters used
 // to terminate error prefix and error context strings.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  ePrefDelimiters     ErrPrefixDelimiters
-//     - An Error Prefix Delimiters object. This delimiters object
-//       contains information on the delimiter strings used to
-//       terminate error prefix and error context strings.
+//	ePrefDelimiters     ErrPrefixDelimiters
+//	   - An Error Prefix Delimiters object. This delimiters object
+//	     contains information on the delimiter strings used to
+//	     terminate error prefix and error context strings.
 //
-//       type ErrPrefixDelimiters struct {
-//         inLinePrefixDelimiter      string
-//         lenInLinePrefixDelimiter   uint
-//         newLinePrefixDelimiter     string
-//         lenNewLinePrefixDelimiter  uint
-//         inLineContextDelimiter     string
-//         lenInLineContextDelimiter  uint
-//         newLineContextDelimiter    string
-//         lenNewLineContextDelimiter uint
-//         maxErrStringLength         uint
-//       }
+//	     type ErrPrefixDelimiters struct {
+//	       inLinePrefixDelimiter      string
+//	       lenInLinePrefixDelimiter   uint
+//	       newLinePrefixDelimiter     string
+//	       lenNewLinePrefixDelimiter  uint
+//	       inLineContextDelimiter     string
+//	       lenInLineContextDelimiter  uint
+//	       newLineContextDelimiter    string
+//	       lenNewLineContextDelimiter uint
+//	       maxErrStringLength         uint
+//	     }
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'. If errors are encountered
-//       during processing, the returned error Type will
-//       encapsulate an error message. Note that this error message
-//       will incorporate the method chain and text passed by input
-//       parameter, 'ePrefix'. The 'ePrefix' text will be prefixed
-//       to the beginning of the error message.
-//
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'. If errors are encountered
+//	     during processing, the returned error Type will
+//	     encapsulate an error message. Note that this error message
+//	     will incorporate the method chain and text passed by input
+//	     parameter, 'ePrefix'. The 'ePrefix' text will be prefixed
+//	     to the beginning of the error message.
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) SetEPrefDelimiters(
 	ePrefDelimiters ErrPrefixDelimiters,
 	ePrefix string) error {
@@ -905,46 +863,43 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) SetEPrefDelimiters(
 // The Error Prefix Information Object stores information on the
 // error prefix and error context strings.
 //
-//
 // ----------------------------------------------------------------
 //
 // Input Parameters
 //
-//  errPrefixInfo       *ErrorPrefixInfo
-//     - This Error Prefix Information Object stores information on
-//       the error prefix and error context strings.
+//	errPrefixInfo       *ErrorPrefixInfo
+//	   - This Error Prefix Information Object stores information on
+//	     the error prefix and error context strings.
 //
-//       type ErrorPrefixInfo struct {
-//         isValid                bool
-//         isLastIdx              bool // Signals the last index in the array
-//         errorPrefixStr         string
-//         lenErrorPrefixStr      uint
-//         errPrefixHasContextStr bool
-//         errorContextStr        string
-//         lenErrorContextStr     uint
-//       }
+//	     type ErrorPrefixInfo struct {
+//	       isValid                bool
+//	       isLastIdx              bool // Signals the last index in the array
+//	       errorPrefixStr         string
+//	       lenErrorPrefixStr      uint
+//	       errPrefixHasContextStr bool
+//	       errorContextStr        string
+//	       lenErrorContextStr     uint
+//	     }
 //
 //
-//  ePrefix             string
-//     - This is an error prefix which is included in all returned
-//       error messages. Usually, it contains the names of the calling
-//       method or methods. Note: Be sure to leave a space at the end
-//       of 'ePrefix'.
-//
+//	ePrefix             string
+//	   - This is an error prefix which is included in all returned
+//	     error messages. Usually, it contains the names of the calling
+//	     method or methods. Note: Be sure to leave a space at the end
+//	     of 'ePrefix'.
 //
 // -----------------------------------------------------------------
 //
 // Return Values
 //
-//  error
-//     - If this method completes successfully, the returned error
-//       Type is set equal to 'nil'. If errors are encountered
-//       during processing, the returned error Type will
-//       encapsulate an error message. Note that this error message
-//       will incorporate the method chain and text passed by input
-//       parameter, 'ePrefix'. The 'ePrefix' text will be prefixed
-//       to the beginning of the error message.
-//
+//	error
+//	   - If this method completes successfully, the returned error
+//	     Type is set equal to 'nil'. If errors are encountered
+//	     during processing, the returned error Type will
+//	     encapsulate an error message. Note that this error message
+//	     will incorporate the method chain and text passed by input
+//	     parameter, 'ePrefix'. The 'ePrefix' text will be prefixed
+//	     to the beginning of the error message.
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) SetErrPrefixInfo(
 	errPrefixInfo *ErrorPrefixInfo,
 	ePrefix string) error {
@@ -991,7 +946,6 @@ func (ePrefixLineLenCalc *EPrefixLineLenCalc) SetErrPrefixInfo(
 // strings.
 //
 // Set this value first, before setting Current Line Length
-//
 func (ePrefixLineLenCalc *EPrefixLineLenCalc) SetMaxErrStringLength(
 	maxErrStringLength uint) {
 
