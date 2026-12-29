@@ -27,7 +27,7 @@ This project, the ***errprefops*** development environment, is stored in a softw
 
 Source Code Documentation for the ***errpref*** software package is located here: 
 
-[Source Documentation](https://pkg.go.dev/github.com/MikeAustin71/errpref)
+[Source Documentation](https://pkg.go.dev/github.com/MikeAustin71/errpref/v2)
 
 
 
