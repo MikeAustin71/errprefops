@@ -28,6 +28,16 @@ type ErrorGenericFactory struct {
 // 2. Specialized Struct-Based Error Types
 // ============================================================================
 
+// ErrorPointerReceiverNilPointer identifies a nil pointer
+// receiver error.
+type ErrorPointerReceiverNilPointer struct {
+	ErrorGenericFactory // Value embedding ensures an isolated, safe snapshot
+}
+
+func (e *ErrorPointerReceiverNilPointer) Error() string {
+	return e.buildErrorStr()
+}
+
 // ErrorInputParameterOutOfRange represents a parameter value out of bounds.
 type ErrorInputParameterOutOfRange struct {
 	ErrorGenericFactory // Value embedding ensures an isolated, safe snapshot
@@ -120,7 +130,8 @@ func (egc *ErrorGenericFactory) NewErrorGenericConfig(
 	}
 }
 
-// GetErrorInputParameterOutOfRange yields a unique ErrorInputParameterOutOfRange error.
+// GetErrorInputParameterOutOfRange yields a unique
+// ErrorInputParameterOutOfRange error.
 func (egc *ErrorGenericFactory) GetErrorInputParameterOutOfRange(
 	parameter string,
 	path string,
@@ -136,8 +147,54 @@ func (egc *ErrorGenericFactory) GetErrorInputParameterOutOfRange(
 	egc.errorContext = errorContext
 	egc.errorMessage = errorMessage
 
-	// Dereferencing (*egc) makes a clean, isolated value copy for this instance
+	// Dereferencing (*egc) makes a clean, isolated value copy for this
+	//instance
 	return &ErrorInputParameterOutOfRange{ErrorGenericFactory: *egc}
+}
+
+// GetPointerReceiverNilError yields a unique
+// ErrorPointerReceiverNilPointer instance.
+//
+// This method is designed to be used on type where methods are
+// configured with pointer receivers. Calls to those pointer
+// receivers can result in nil pointers. The returned
+// ErrorPointerReceiverNilPointer instance from this method will
+// clearly identify those types of errors.
+//
+// # Input Parameters
+//
+// parameter string
+// Identifies the specific parameter name of the nil pointer. In the
+// case of a function signature like:
+//
+//	'func (copyStrUtil *CopyMyString)'
+//
+// The parameter in this example is 'copyStrUtil'.
+//
+// errorContext string
+// This string will describe any context information for this specific
+// error incident.
+//
+// errorMessage string
+// The actual error message associated with this specific error incident.
+//
+// # Return Parameter
+//
+// error
+// This method returns a formatted error instance of type
+// ErrorPointerReceiverNilPointer
+func (egc *ErrorGenericFactory) GetPointerReceiverNilError(
+	parameter string,
+	errorContext string,
+	errorMessage string) error {
+
+	egc.parameter = parameter
+	egc.errorContext = errorContext
+	egc.errorMessage = errorMessage
+
+	// Dereferencing (*egc) makes a clean, isolated value copy for this
+	//instance
+	return &ErrorPointerReceiverNilPointer{ErrorGenericFactory: *egc}
 }
 
 // GetErrorInputParameterNilPointer yields a unique ErrorInputParameterNilPointer error.
