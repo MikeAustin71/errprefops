@@ -12,7 +12,7 @@
 - The active, live go source code directory is **`D:\GoProjects\MikeAustin71\errprefops\errpref`**
 - For an overview of the standard ***go*** project directory structure, load skills `go-project-structure` and  `go-file-naming-conventions`.
 - The ***errprefops*** project is a legacy project. Very few source code files currently match the file naming conventions found in skill **`go-file-naming-conventions`**. Do NOT rename an existing source cod file without explicit authorization from the ***User***.
-- **NEVER** create, modify, or delete files outside the active project root directory. 
+- **NEVER** create, modify, or delete files outside the active project root directory. If temporary or scratch files are required -> load skill `go-coding-style-temporary-files`
 - Do not write temporary files to `%TEMP%` or `AppData`. To create temporary files or directories -> load skill `go-coding-style-temporary-files`
 
 ## **Line Endings & Go Formatting**

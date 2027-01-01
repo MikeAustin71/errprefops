@@ -34,6 +34,7 @@
     "git status *": "allow",
     "git diff *": "allow",
     "git log *": "allow",
+    "git -C D:\\GoProjects\\MikeAustin71\\errprefops *" : "allow",
     "gofmt *": "allow",
     "go fmt *": "allow",
     "go vet *": "allow",
@@ -51,8 +52,15 @@
     "Get-Content *": "allow",
     "Select-Object *": "allow",
     "Write-Host *": "allow",
+    "Write-Output *": "allow",
     "Select-String *": "allow",
-    "ForEach-Object *": "allow"
+    "ForEach-Object *": "allow",
+    "Measure-Object *": "allow",
+    "Where-Object *": "allow",
+    "New-Item *": "allow",
+    "Test-Path *": "allow",
+    "if *": "allow",
+    "cd D:\\GoProjects\\MikeAustin71\\errprefops *": "allow"
   },
 
   // 5. Safe local inspection & skill tools
