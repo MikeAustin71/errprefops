@@ -83,7 +83,7 @@ func (tCustType06 *testCustomType06) SetMyString(someString string) error {
 // Test Execution (TestFunc04)
 // ============================================================================
 
-func TestErrorInputParameterNilPointerFunc05(t *testing.T) {
+func TestErrorInputParameterNilPointerReceiverFunc05(t *testing.T) {
 
 	testSeriesType05 := new(ErrorGenFacTestSeries05)
 
