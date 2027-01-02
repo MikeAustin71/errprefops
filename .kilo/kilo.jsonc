@@ -60,7 +60,8 @@
     "New-Item *": "allow",
     "Test-Path *": "allow",
     "if *": "allow",
-    "cd D:\\GoProjects\\MikeAustin71\\errprefops *": "allow"
+    "cd D:\\GoProjects\\MikeAustin71\\errprefops *": "allow",
+    "rg *": "allow"
   },
 
   // 5. Safe local inspection & skill tools
