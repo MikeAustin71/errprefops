@@ -18,17 +18,19 @@ import (
 // Get* methods to build the specific error type for each failure
 // condition.
 type ErrorGenericFactory struct {
-	sourceFile         string // Source file containing 'thisFunction'.
-	thisFunctionType   string // Type in which 'thisFunction' resides.
-	thisFunction       string // Function currently processing this error.
-	calledFunctionType string // Type of the called function or method.
-	calledFunction     string // Function called by 'thisFunction'.
-	parameter          string // Parameter associated with this error.
-	path               string // File path associated with this error.
-	fileName           string // File name associated with this error.
-	url                string // URL associated with this error.
-	errorContext       string // Error context associated with this error.
-	errorMessage       string // Error message associated with this error.
+	sourceFile             string // Source file containing 'thisFunction'.
+	thisFunctionType       string // Type in which 'thisFunction' resides.
+	thisFunction           string // Function currently processing this error.
+	standardLibraryPackage string // Package for Standard Library calls.
+	calledFunctionType     string // Type of the called function or method.
+	calledFunction         string // Function called by 'thisFunction'.
+	parameter              string // Parameter associated with this error.
+	path                   string // File path associated with this error.
+	fileName               string // File name associated with this error.
+	url                    string // URL associated with this error.
+	okReturnValue          string // 'ok' return value
+	errorContext           string // Error context associated with this error.
+	errorMessage           string // Error message associated with this error.
 }
 
 // ============================================================================
@@ -104,6 +106,33 @@ func (e *ErrorFromFunctionCall) Error() string {
 // Unwrap returns the wrapped subordinate error, enabling standard
 // library error traversal via errors.Is and errors.As.
 func (e *ErrorFromFunctionCall) Unwrap() error {
+	return e.unwrapped
+}
+
+// ErrorFromStandardLibraryCall identifies an error as originating
+// from a call to a Standard Library function residing in a Standard
+// Library Package. Any errors resulting directly from the Standard
+// Library function call may be wrapped with additional
+// identification context, preserving the original error for
+// inspection via errors.Is, errors.As, and errors.Unwrap.
+type ErrorFromStandardLibraryCall struct {
+	ErrorGenericFactory
+	unwrapped error
+}
+
+// Error implements the error interface, returning a formatted string
+// combining this error's context with the wrapped subordinate error.
+func (e *ErrorFromStandardLibraryCall) Error() string {
+	errorStr := e.buildErrorStr()
+	if e.unwrapped == nil {
+		return fmt.Sprintf("%s\nReturned error from called Function is nil!", errorStr)
+	}
+	return fmt.Sprintf("%s: %v", errorStr, e.unwrapped)
+}
+
+// Unwrap returns the wrapped subordinate error, enabling standard
+// library error traversal via errors.Is and errors.As.
+func (e *ErrorFromStandardLibraryCall) Unwrap() error {
 	return e.unwrapped
 }
 
@@ -288,6 +317,14 @@ func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
 
 // GetErrorNativeToFunction constructs an [ErrorNativeToFunction]
 // error carrying the provided identification and context parameters.
+// This error type is intended to identify errors that occur in the
+// currently executing function which are not the return result of
+// calls to external custom functions or external standard library
+// functions.
+//
+// For errors resulting from calls to other custom functions or
+// standard library functions see [errpref.ErrorFromFunctionCall] or
+// [errpref.ErrorFromStandardLibraryCall].
 //
 // # Input Parameters
 //
@@ -377,6 +414,39 @@ func (egc *ErrorGenericFactory) GetErrorFromFunctionCall(
 	return &ErrorFromFunctionCall{
 		ErrorGenericFactory: *egc,
 		unwrapped:           returnedCalledFunctionError,
+	}
+}
+
+// GetErrorFromStandardLibraryCall constructs an [ErrorFromStandardLibraryCall].
+// This error type is intended to identify errors resulting from calls
+// to Standard Library Functions.
+func (egc *ErrorGenericFactory) GetErrorFromStandardLibraryCall(
+	standardLibraryPackage string,
+	calledFunctionType string,
+	calledFunction string,
+	path string,
+	fileName string,
+	url string,
+	parameter string,
+	okReturnValue string,
+	errorContext string,
+	errorMessage string,
+	returnedStdLibFunctionError error) error {
+
+	egc.standardLibraryPackage = standardLibraryPackage
+	egc.calledFunctionType = calledFunctionType
+	egc.calledFunction = calledFunction
+	egc.parameter = parameter
+	egc.path = path
+	egc.fileName = fileName
+	egc.url = url
+	egc.okReturnValue = okReturnValue
+	egc.errorContext = errorContext
+	egc.errorMessage = errorMessage
+
+	return &ErrorFromStandardLibraryCall{
+		ErrorGenericFactory: *egc,
+		unwrapped:           returnedStdLibFunctionError,
 	}
 }
 
@@ -530,6 +600,15 @@ func (egc *ErrorGenericFactory) buildErrorStr() string {
 		foundParametersCount++
 	}
 
+	if egc.standardLibraryPackage != "" {
+		if foundParametersCount == 0 {
+			errStr = "\n"
+		}
+
+		errStr += fmt.Sprintf("Standard Library Package: %s\n", egc.standardLibraryPackage)
+		foundParametersCount++
+	}
+
 	if egc.calledFunctionType != "" {
 		if foundParametersCount == 0 {
 			errStr = "\n"
@@ -581,6 +660,16 @@ func (egc *ErrorGenericFactory) buildErrorStr() string {
 		}
 
 		errStr += fmt.Sprintf("URL: %s\n", egc.url)
+		foundParametersCount++
+	}
+
+	if egc.okReturnValue != "" {
+
+		if foundParametersCount == 0 {
+			errStr = "\n"
+		}
+
+		errStr += fmt.Sprintf("okReturn: %s\n", egc.okReturnValue)
 		foundParametersCount++
 	}
 
